@@ -45,6 +45,13 @@ describe("ReadProblem", () => {
     // The way on is where a meaning is set (a read value's More), not an "add" that We read does not have (N-01).
     expect(notice.getByText(`${outputFailedMessage(held.output, held.detail)} The other files were made. To fix it, open We read, choose More on the value that holds it, and set its Meaning.`)).toBeTruthy();
     expect(notice.getByRole("link", { name: "Open We read" }).getAttribute("href")).toBe(flowAddress("f1", "read"));
+    // A made document with a flow that lists fields gets the country way on, as a held one does (WL-3).
+    const qc = new QueryClient();
+    qc.setQueryData(["document", "d"], { summary, heldOutput: held, read: { fields: [] } });
+    qc.setQueryData(["flow", "f1"], { id: "f1", fields: { fields: [{ key: "number", label: "Number", type: "text", meaning: "document_number", required: false }], tables: [] } });
+    const made = within(render(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>).container);
+    expect(made.getByText(`${outputFailedMessage(held.output, held.detail)} The other files were made. This document doesn't print the country, and has no EU VAT number to take it from. Add it as a field, then type it in What we read.`)).toBeTruthy();
+    expect(made.getByRole("button", { name: "Add it as a field" })).toBeTruthy();
   });
 
   it("a country no document prints is added as a field of the flow, to type on the held document", async () => {

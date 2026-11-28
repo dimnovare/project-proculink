@@ -173,7 +173,7 @@ export function ReadProblem({ summary, retry, scansOn, uploadHref, held }: {
     const typed = summary.status === "needs_review" && missing.every((m) => detail?.read.fields.some((f) => f.meaning === m));
     const link = (href: string, text: string) => <Link href={href} className={buttonClass("secondary", "sm")}>{text}</Link>;
     // Only a flow that lists its fields can take a new one: with none listed, adding one would leave the others meaning nothing.
-    const country = !typed && summary.status === "needs_review" && !!flow?.fields.fields.length && missing.length > 0 && missing.every((m) => COUNTRIES.has(m));
+    const country = !typed && !!flow?.fields.fields.length && missing.length > 0 && missing.every((m) => COUNTRIES.has(m));
     const toAdd = addField.isSuccess ? [] : missing.filter((m) => !flow?.fields.fields.some((f) => f.meaning === m));
     return (
       <>

@@ -105,7 +105,8 @@ function dateOf(text: string): Date | null {
  * A read value as the reader's language writes it, for SHOWING only: what is saved and sent stays as read.
  * Money and numbers keep their printed decimals and any currency around them ("€ 1303,40" → "€ 1,303.40" in English);
  * dates that can be read one way only are written the reader's way. Anything else, or anything with two readings
- * ("1.500", "03/04/2026"), comes back as it was.
+ * ("1.500", "03/04/2026"), comes back as it was. French groups with a normal no-break space: its own narrow one is
+ * almost invisible in an input.
  */
 export function formatReadValue(raw: string | null, type: string, meaning: string | null, locale: string): string | null {
   const text = raw?.trim() ?? "";
@@ -119,5 +120,5 @@ export function formatReadValue(raw: string | null, type: string, meaning: strin
   const p = /^-?0\d/.test(m[2]) ? null : numberParts(m[2]);
   if (!p) return raw;
   const digits = Math.min(p.decimals, 20);
-  return m[1] + new Intl.NumberFormat(intlLocale(locale), { useGrouping: "always", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(p.n) + m[3];
+  return m[1] + new Intl.NumberFormat(intlLocale(locale), { useGrouping: "always", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(p.n).replace(/\u202f/g, "\u00a0") + m[3];
 }
