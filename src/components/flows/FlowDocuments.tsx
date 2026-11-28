@@ -7,6 +7,7 @@ import { Card } from "@/components/bridge/layout/Card";
 import { Button, buttonClass } from "@/components/bridge/DSPrimitives";
 import { documentCountQuery } from "@/hooks/useDocumentEngine";
 import { useTenantQueriesEnabled } from "@/hooks/useQueriesEnabled";
+import { getBillingStatus } from "@/lib/api-client";
 import { listDocumentPage, updateFlow } from "@/lib/api/documents";
 import type { Flow } from "@/lib/api/documents";
 import { documentRefusalMessage } from "@/lib/documentRefusals";
@@ -19,7 +20,8 @@ import { DocumentList } from "./DocumentList";
 import { streakText } from "./FlowCheck";
 import { FileDrop } from "./FileDrop";
 import { useFlowSaved } from "./PublishBar";
-import { useUploadQueue } from "./UploadQueue";
+import { uploadRefusalMessage, useUploadQueue } from "./UploadQueue";
+import { PausedNotice, pausedBy } from "./UploadToFlow";
 import { Failed, Quiet, Loading } from "./states";
 
 const NEWEST = 10;
@@ -97,11 +99,17 @@ export function FlowDocuments({ flow }: { flow: Flow }) {
   const unsent = pageTotal(useQuery({ ...documentCountQuery([STATUS.send_failed], flow.id), enabled }).data);
   const couldNotSend = unsent ? `${unsent} couldn't be sent. ` : "";
   const next = need ? needs.data?.items[0] : undefined;
+  // As on Upload: a used-up plan or paused processing is said, and the button is off. A refusal of this flow's newest file is shown, never swallowed.
+  const billing = useQuery({ queryKey: ["billing-status"], queryFn: getBillingStatus, staleTime: 60_000, enabled });
+  const paused = pausedBy(queue.items, billing.data);
+  const newest = queue.items.find((i) => i.flowId === flow.id);
 
   return (
     <div className="grid gap-4">
+      {paused && <PausedNotice {...paused} />}
       <FileDrop
-        accept={acceptFor(flow)} maxBytes={MAX_UPLOAD_BYTES}
+        accept={acceptFor(flow)} maxBytes={MAX_UPLOAD_BYTES} disabled={!!paused}
+        error={!paused && newest?.state === "refused" ? uploadRefusalMessage(newest.error) : null}
         prompt={<><span className="hidden md:inline">Drop a file to add it to this flow.</span><span className="md:hidden">Add a file to this flow.</span>{` ${kindsLine(flow)}`}</>}
         onFile={(file) => queue.add([file], flow)}
       />

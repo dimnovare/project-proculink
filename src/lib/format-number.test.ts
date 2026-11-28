@@ -2,14 +2,13 @@ import { describe, expect, it } from "vitest";
 import { formatReadValue } from "./format-number";
 
 const NBSP = " ";
-const NNBSP = " ";
 
 describe("formatReadValue", () => {
   it("writes money the reader's way, with the printed decimals and the currency where it was", () => {
     const shown = (locale: string) => formatReadValue("1 303.40", "money", "total_net", locale);
     expect(shown("en")).toBe("1,303.40");
     expect(shown("de")).toBe("1.303,40");
-    expect(shown("fr")).toBe(`1${NNBSP}303,40`);
+    expect(shown("fr")).toBe(`1${NBSP}303,40`); // not U+202F: almost invisible in inputs
     expect(shown("pl")).toBe(`1${NBSP}303,40`);
     expect(shown("et")).toBe(`1${NBSP}303,40`);
     expect(formatReadValue("€ 1303,4", "money", null, "en")).toBe("€ 1,303.4");

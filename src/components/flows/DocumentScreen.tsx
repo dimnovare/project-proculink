@@ -598,9 +598,9 @@ function Review({ flowId, documentId }: { flowId: string; documentId: string }) 
         actions={status && tag && (
           <div data-testid="review-header-actions" className="flex flex-wrap items-center gap-2">
             {/* A failed read says so in its own notice below. */}
-            {/* Below 1440 the row is shared with the name: the pill shortens and the position waits, so the name stays readable (V-01). */}
+            {/* Below 1440 the row is shared with the name: the pill shortens, so the name stays readable (V-01). */}
             {summary?.status !== "read_failed" && <Pill tone={tag.tone} title={tag.text} className="max-[1439px]:max-w-[8rem]">{tag.text}</Pill>}
-            {position && <span className="text-[12.5px] text-ink-muted max-[1439px]:lg:hidden">{position}</span>}
+            {position && <span className="whitespace-nowrap text-[12.5px] text-ink-muted">{position}</span>}
             {removeButton}
             {made ? madeActions("hidden md:inline-flex") : sends ? (
               <>

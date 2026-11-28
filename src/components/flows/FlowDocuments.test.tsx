@@ -7,7 +7,9 @@ import { FlowDocuments, StreakBand } from "./FlowDocuments";
 vi.mock("@/hooks/useQueriesEnabled", () => ({ useTenantQueriesEnabled: () => true }));
 const api = vi.hoisted(() => ({ listDocumentPage: vi.fn(), updateFlow: vi.fn() }));
 vi.mock("@/lib/api/documents", () => api);
-vi.mock("./UploadQueue", () => ({ useUploadQueue: () => ({ items: [], add: vi.fn(), retry: vi.fn() }), useUploadQueueIfMounted: () => null }));
+vi.mock("./UploadQueue", async (actual) => ({ ...(await actual<object>()), useUploadQueue: () => ({ items: [], add: vi.fn(), retry: vi.fn() }), useUploadQueueIfMounted: () => null }));
+const billing = vi.hoisted(() => ({ getBillingStatus: vi.fn(async () => ({ canProcessOrders: true }) as object) }));
+vi.mock("@/lib/api-client", async (actual) => ({ ...(await actual<object>()), ...billing }));
 
 const flow = {
   id: "flow-1", name: "Supplier invoices", fieldsConfirmed: true, fields: { fields: [], tables: [] }, documentCount: 128,
@@ -82,5 +84,13 @@ describe("FlowDocuments", () => {
     mount(<FlowDocuments flow={flow} />);
     expect(await screen.findByText("1 couldn't be sent. Nothing else needs you. Newest first.")).toBeTruthy();
     expect((await screen.findAllByRole("button", { name: "Send again invoice-1.pdf" })).length).toBeGreaterThan(0);
+  });
+
+  it("a used-up trial is said, as on Upload, and Choose a file is off (WL-1)", async () => {
+    api.listDocumentPage.mockResolvedValue({ items: [], totalCount: 0, page: 1, pageSize: 10, sampleCount: 0 });
+    billing.getBillingStatus.mockResolvedValue({ canProcessOrders: false, isTrialExpired: true, plan: "pilot" });
+    mount(<FlowDocuments flow={flow} />);
+    expect(await screen.findByText("Your trial is used up.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Choose a file" })).toBeDisabled();
   });
 });
