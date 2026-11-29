@@ -700,6 +700,17 @@ export const AUDIT_ACTION_FACTS: readonly AuditActionFact[] = [
       "re-delivery replays the same bytes and fails the same way, so only this row makes the loss visible.",
   },
   {
+    action: "inbound_email.attachment_refused",
+    kind: "failed",
+    label: "Attachment refused — too large or could not be opened",
+    reachable: true,
+    backendSite: "ProcuLink.Infrastructure/Services/Email/InboundEmailRouter.cs:217",
+    reasonKeys: [],
+    note:
+      "A flow's own email address refused one attached file at the door (over the size limit, protected, or not a " +
+      "file we can open). The sender gets no bounce, so this row and the intake message are the only trace.",
+  },
+  {
     action: "inbound_email.attachment_skipped_empty",
     kind: "failed",
     label: "Attachment skipped — empty file",
