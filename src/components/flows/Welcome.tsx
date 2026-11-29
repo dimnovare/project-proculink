@@ -15,7 +15,7 @@ import { getBillingStatus } from "@/lib/api-client";
 import { ApiHttpError } from "@/lib/api/core";
 import { createFlow, createSampleDocument, type Flow } from "@/lib/api/documents";
 import { COPY, refusalToken } from "@/lib/documentRefusals";
-import { acceptFor, MAX_UPLOAD_BYTES } from "@/lib/fileKinds";
+import { acceptFor, fileKind, MAX_UPLOAD_BYTES } from "@/lib/fileKinds";
 import { firstRunAddress, firstRunOf, isFirstFlow, PROVISIONAL_FLOW_NAME, welcomeKinds } from "@/lib/firstRun";
 import { LIMIT_CODES } from "@/lib/limitRefusal";
 import { FileDrop } from "./FileDrop";
@@ -96,7 +96,7 @@ export function Welcome({ flows, flowId }: { flows: readonly Flow[]; flowId?: st
   const start = useMutation({
     mutationFn: async (what: File | "sample") => {
       setKey(null);
-      if (first) capture("first_upload_started", { file_kind: what === "sample" ? "sample" : what.name.split(".").pop()?.toLowerCase() ?? "" });
+      if (first) capture("first_upload_started", { file_kind: what === "sample" ? "sample" : fileKind(what.name) });
       const flow = await resolve();
       if (what === "sample") return { flow: flow.id, doc: (await createSampleDocument(flow.id)).id };
       setKey(queue.add([what], flow)[0]);
