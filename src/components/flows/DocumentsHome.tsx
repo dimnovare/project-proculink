@@ -125,7 +125,7 @@ export function DocumentsHome() {
     document.getElementById(`documents-tab-${DOCUMENT_TABS[to].id}`)?.focus();
   };
 
-  // Problems need a person too: with any, the end of the list never says that was everything.
+  // Problems need a person too: with any, or while their number is unknown, the end of the list never says that was everything.
   const problems = pageTotal(counts[2].data);
   let panel;
   if (docs.isError && !docs.data) {
@@ -160,7 +160,7 @@ export function DocumentsHome() {
             </div>
           </div>
         )}
-        {tabDef.id === "needs-you" && to >= totalCount && (
+        {tabDef.id === "needs-you" && to >= totalCount && problems !== undefined && (
           <p className="m-0 text-[14px] text-ink-muted">{problems ? `That is everything to check. ${problems} under Problems.` : "That is everything that needs you."}</p>
         )}
       </div>
