@@ -59,6 +59,7 @@ export const COPY: Record<string, string> = {
   peppol_off: "E-invoice files aren't switched on for this workspace.",
   ai_error: "We couldn't read the documentation. Try again.",
   destination_not_found: "This destination no longer exists.",
+  test_limit: "You've sent several tests in a short time. Wait a few minutes, then test again.",
   truncated: "This documentation is long, so only its first part was read.",
   left_out: "Some parts of the proposal were left out because they couldn't be used.",
   no_cite: "We couldn't find where the documentation says this.",
