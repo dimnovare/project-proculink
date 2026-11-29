@@ -18,6 +18,7 @@ import { captureException } from "@/lib/sentry-context";
 import { capture } from "@/lib/analytics";
 import { isApiMockMode, isQaBypass } from "@/lib/api-client";
 import { decideOrgGate } from "@/components/onboarding/orgGate";
+import { isAppPath } from "@/lib/appPath";
 import { deriveWorkspaceName } from "@/components/onboarding/workspaceName";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -70,7 +71,8 @@ export default function SelectOrganizationPage() {
 function SelectOrganizationInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const dest = params.get("redirect_url") || "/documents";
+  const asked = params.get("redirect_url");
+  const dest = asked && isAppPath(asked) ? asked : "/documents";
 
   const { isLoaded: authLoaded, isSignedIn } = useAuth();
   const { user } = useUser();
