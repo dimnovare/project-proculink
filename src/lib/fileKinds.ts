@@ -47,3 +47,6 @@ export function fileRefusal(file: File, accept: string, maxBytes = MAX_UPLOAD_BY
   if (file.size > maxBytes) return new ApiHttpError("too large", 413, { error: "file_too_large" });
   return null;
 }
+
+/** A file's kind for analytics: a real extension (letters and digits, up to 5), lower-cased, else "none". Never the name. */
+export const fileKind = (name: string) => /.\.([a-z0-9]{1,5})$/i.exec(name)?.[1].toLowerCase() ?? "none";
