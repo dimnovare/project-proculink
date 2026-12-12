@@ -35,14 +35,15 @@ describe("documentTabs", () => {
     expect(startOfWeek(new Date(2026, 5, 1, 0, 0))).toEqual(new Date(2026, 5, 1)); // Monday midnight is the start
     expect(documentsHelper(3, 24)).toBe("3 need you. 24 finished this week.");
     expect(documentsHelper(1, 1)).toBe("1 needs you. 1 finished this week.");
-    expect(documentsHelper(0, 0)).toBe("Nothing needs you.");
+    expect(documentsHelper(0, 0, undefined, 0)).toBe("Nothing needs you.");
     expect(documentsHelper(2, undefined)).toBe("2 need you.");
     expect(documentsHelper(undefined, 24)).toBeNull();
     expect(documentsHelper(3, 24, 2)).toBe("3 need you. 2 being read. 24 finished this week.");
-    expect(documentsHelper(0, 0, 1)).toBe("Nothing needs you. 1 being read.");
+    expect(documentsHelper(0, 0, 1, 0)).toBe("Nothing needs you. 1 being read.");
     expect(documentsHelper(0, 0, 0, 2)).toBe("Nothing to check. 2 under Problems.");
     expect(documentsHelper(3, 24, 0)).toBe("3 need you. 24 finished this week.");
     expect(documentsHelper(3, 24, undefined)).toBe("3 need you. 24 finished this week.");
     expect(documentsHelper(undefined, 24, 2)).toBeNull();
+    expect(documentsHelper(0, 24, 2, undefined)).toBeNull(); // problems unknown: not "Nothing needs you"
   });
 });

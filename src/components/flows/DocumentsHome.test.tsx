@@ -164,6 +164,16 @@ describe("DocumentsHome", () => {
     expect(screen.queryByTestId("action-bar")).toBeNull();
   });
 
+  it("a Problems count that failed is not read as zero: no \"Nothing needs you.\" and no 0 on its tab", async () => {
+    answers({ needs: 0, week: 0, failed: new Error("down") });
+    const { client } = mount();
+    await waitFor(() => expect(client.getQueryState(["documents", "count", "read_failed,send_failed", ""])?.status).toBe("error"));
+    expect(client.getQueryState(["documents", "count", "needs_review,ready", ""])?.status).toBe("success");
+    expect(screen.getByText("Every document that has arrived, newest first.")).toBeInTheDocument();
+    expect(screen.queryByText(/Nothing needs you|everything that needs you/)).toBeNull();
+    expect(within(screen.getByRole("tablist")).getByRole("tab", { name: "Problems" })).toBeInTheDocument();
+  });
+
   it("says how many are being read only from an answered count, and drops it when a refresh fails", { timeout: 20_000 }, async () => {
     answers({ needs: 3, week: 24, reading: "pending" });
     const first = mount();

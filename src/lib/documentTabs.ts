@@ -44,11 +44,11 @@ export function startOfWeek(now: Date): Date {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
 }
 
-/** The line under the title. null while the needs-you number is unknown (the caller keeps the plain line);
+/** The line under the title. null while the needs-you number is unknown, or it is 0 and the problems number is (the caller keeps the plain line);
  *  the other clauses only for a number above zero. Problems need a person too, so with any, it is never "Nothing needs you".
  *  `finishedThisWeek` counts what the Finished tab holds that finished this week: sent, stored, or done by a one-off download. */
 export function documentsHelper(needsYou: number | undefined, finishedThisWeek: number | undefined, beingRead?: number, problems?: number): string | null {
-  if (needsYou === undefined) return null;
+  if (needsYou === undefined || (!needsYou && problems === undefined)) return null;
   const needs = needsYou ? `${needsYou} ${needsYou === 1 ? "needs" : "need"} you.` : problems ? `Nothing to check. ${problems} under Problems.` : "Nothing needs you.";
   const reading = beingRead ? ` ${beingRead} being read.` : "";
   return `${needs}${reading}${finishedThisWeek ? ` ${finishedThisWeek} finished this week.` : ""}`;
