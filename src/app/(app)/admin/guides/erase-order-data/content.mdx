@@ -11,9 +11,9 @@ import { Step, Prereqs, IfThisFails, Outcome } from "@/components/help/guide";
 
 Four different requests get worded as "delete our data", and only the last three are this runbook:
 
-- **"Stop keeping the files."** That is the retention window, not erasure — **Retention** on the
+- **"Stop keeping the files."** That is the retention window, not erasure — **Order file retention** on the
   workspace's row on the [admin dashboard](/admin). It removes stored source files and
-  generated output on a schedule and keeps the records, the hashes, the provenance and the
+  generated output of old order records on a schedule (documents are not covered) and keeps the records, the hashes, the provenance and the
   audit trail. Reversible in the sense that you can turn it off before the next sweep runs.
 - **"Delete these documents."** A written deletion request for some of a workspace's documents:
   **Delete documents** (Step 3).

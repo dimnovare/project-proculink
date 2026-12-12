@@ -336,7 +336,7 @@ export function RetentionModal({
   return (
     <Dialog
       testId="admin-retention-modal"
-      title="Data retention"
+      title="Order file retention"
       sub={`${org.name} · ${org.slug}`}
       onClose={onClose}
       footer={
@@ -365,11 +365,15 @@ export function RetentionModal({
       {result ? (
         <StatusNotice tone="success">
           {result.retentionEnabled
-            ? `${result.name} now keeps stored order files for ${result.retentionDays} days. The next sweep will delete anything older.`
+            ? `${result.name} now keeps stored order files for ${result.retentionDays} days. The next sweep will delete anything older. Documents are not affected.`
             : `${result.name} has retention turned off. Nothing will be deleted for this workspace.`}
         </StatusNotice>
       ) : (
         <div className="flex flex-col gap-3">
+          <Consequence>
+            <strong>Applies to old order records only.</strong> Documents and their files are not
+            deleted by this setting.
+          </Consequence>
           <Consequence>
             A retention window opts this workspace into the daily sweep that{" "}
             <strong>permanently deletes</strong> the stored source files and generated output of
