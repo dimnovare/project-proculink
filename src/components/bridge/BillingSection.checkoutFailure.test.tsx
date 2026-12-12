@@ -27,7 +27,7 @@
 // Every absence assertion is preceded by a positive one in the same test.
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, fireEvent, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { BillingStatus } from "@/types/procurement";
 import { orgAdminMessage } from "@/lib/planGate";
@@ -151,6 +151,17 @@ describe("A-F8d — a refused checkout never shows a status line or an internal 
     expect(line.textContent).toBe(COPY.requires_org_admin);
     expect(pageText()).not.toContain("Could not start checkout");
     expect(pageText()).not.toContain("not included in your plan");
+  });
+
+  it("a_running_subscription_sends_the_customer_to_stripe_not_to_a_second_checkout", async () => {
+    await refuseCheckoutWith("subscription_exists");
+
+    const line = await screen.findByTestId("checkout-error");
+    expect(line.textContent).toContain("You already have a subscription. Change your plan in Stripe.");
+    expect(pageText()).not.toContain("subscription_exists");
+    expect(pageText()).not.toContain("Could not start checkout");
+    fireEvent.click(within(line).getByRole("button", { name: "Manage in Stripe" }));
+    await waitFor(() => expect(api.createPortalSession).toHaveBeenCalled());
   });
 
   it("nothing_is_shown_while_checkout_is_still_in_flight", async () => {

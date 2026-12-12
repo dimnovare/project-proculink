@@ -236,9 +236,9 @@ export default function TermsPage() {
         If your subscription ends — by cancellation, downgrade, or termination — we reserve
         the right to invoice any usage-based overage accrued since your last invoice, metered
         per calendar month at the rates above with the same per-month cap. For monthly
-        subscriptions we currently waive this final-period overage as a courtesy; for annual
-        subscriptions, accrued overage across the subscription year may be invoiced on
-        termination.
+        subscriptions we currently waive this final-period overage as a courtesy. On yearly
+        plans, documents over your plan&apos;s allowance are invoiced when the subscription renews
+        or ends.
       </p>
 
       <LegalH2>9. Intellectual property</LegalH2>
