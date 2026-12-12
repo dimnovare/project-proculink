@@ -256,4 +256,11 @@ describe("parseXlsxWorkbook", () => {
   it("throws on bytes that are not a readable workbook, rather than reporting an empty sheet", () => {
     expect(() => parseXlsxWorkbook(new Uint8Array([1, 2, 3, 4]))).toThrow();
   });
+
+  it("refuses a part that unzips past the limit, even when its header claims it is tiny", () => {
+    const zip = zipSync({ "xl/worksheets/sheet1.xml": new Uint8Array(2 * 1024 * 1024) });
+    new DataView(zip.buffer).setUint32(22, 10, true); // the local header now declares 10 bytes
+    expect(() => parseXlsxWorkbook(zip, 500, 1024 * 1024)).toThrow(/too large/);
+    expect(parseXlsxWorkbook(zip, 500, 4 * 1024 * 1024).tables).toHaveLength(1); // under the limit: read
+  });
 });
