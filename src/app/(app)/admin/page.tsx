@@ -485,7 +485,7 @@ export default function AdminPage() {
                               <ChevronDown size={14} aria-hidden />
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                              <DropdownMenuItem onSelect={() => setRetentionOrg(org)}>Retention</DropdownMenuItem>
+                              <DropdownMenuItem onSelect={() => setRetentionOrg(org)}>Order file retention</DropdownMenuItem>
                               {/* Offered ONLY where the server would accept it. See
                                   canUnfreeze() — the endpoint 400s on four separate
                                   branches, and a button that usually refuses is how
