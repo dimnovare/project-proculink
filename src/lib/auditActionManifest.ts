@@ -950,6 +950,42 @@ export const AUDIT_ACTION_FACTS: readonly AuditActionFact[] = [
     reasonKeys: [],
     note: "A person removed one document (entity type Flow, the flow's id; payload { flow, by }). Written in the erase's own transaction; no file name, since the document leaves nothing behind.",
   },
+  {
+    action: "flow_intake.file_refused",
+    kind: "failed",
+    label: "File refused at pickup — too large or could not be opened",
+    reachable: true,
+    backendSite: "ProcuLink.Api/Jobs/FlowPickupJob.cs:230",
+    reasonKeys: [],
+    note: "A pickup (IMAP, SFTP, FTP, S3, Outlook) found a file it would not take (entity type FlowIntake; payload { fileName, reason }). No reason key: `reason` is the machine code `file_too_large` on one arm, and the label already says both causes.",
+  },
+  {
+    action: "lookup.created",
+    kind: "edited",
+    label: "Lookup created",
+    reachable: true,
+    backendSite: "ProcuLink.Api/Controllers/LookupsController.cs:80",
+    reasonKeys: [],
+    note: "Entity type Lookup; payload { lookup, by }: the lookup's name, never its values.",
+  },
+  {
+    action: "lookup.changed",
+    kind: "edited",
+    label: "Lookup changed",
+    reachable: true,
+    backendSite: "ProcuLink.Api/Controllers/LookupsController.cs:102",
+    reasonKeys: [],
+    note: "A save of the lookup (name, values or suggestions). Payload { lookup, by }, the name after the save.",
+  },
+  {
+    action: "lookup.removed",
+    kind: "edited",
+    label: "Lookup removed",
+    reachable: true,
+    backendSite: "ProcuLink.Api/Controllers/LookupsController.cs:119",
+    reasonKeys: [],
+    note: "Payload { lookup, by }. The lookup is gone, so the row has only its name.",
+  },
 
   // ── Linked accounts (entity type LinkedAccount; payload {provider, by}, never the email) ─
   {

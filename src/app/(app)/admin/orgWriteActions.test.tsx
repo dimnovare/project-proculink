@@ -135,7 +135,7 @@ describe("admin — a desktop row is Adjust limits plus one More menu (B-16)", (
     expect(within(table).queryByRole("button", { name: /erase workspace/i })).toBeNull();
     fireEvent.keyDown(within(table).getByRole("button", { name: /^More actions for/ }), { key: "Enter" });
     const items = (await screen.findAllByRole("menuitem")).map((i) => i.textContent);
-    expect(items).toEqual(["Retention", "Unfreeze", "Erase workspace…", "Delete documents…"]);
+    expect(items).toEqual(["Order file retention", "Unfreeze", "Erase workspace…", "Delete documents…"]);
   });
 });
 
@@ -275,6 +275,8 @@ describe("admin — retention is confirmed in words that name the deletion", () 
     // trail stay. Copy that implied the orders themselves vanish would be wrong
     // in the other direction.
     expect(modal.textContent ?? "").toMatch(/audit|order records|stay/i);
+    // The sweep covers old order records only (BlobRetentionService reads PurchaseOrders), never documents.
+    expect(modal.textContent ?? "").toMatch(/Documents and their files are not\s+deleted by this setting/);
   });
 
   it("keeps Save disabled until the consequence is acknowledged", async () => {

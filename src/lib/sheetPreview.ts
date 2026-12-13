@@ -14,13 +14,20 @@
 // Everywhere else the stored value is shown, because a formatter that guesses is how a review
 // screen ends up lying about the paperwork it is supposed to be showing.
 
-import { unzipSync, strFromU8 } from "fflate";
+import { Unzip, UnzipInflate, strFromU8 } from "fflate";
 
 /** Rows are capped so a 50,000-row export cannot lock the tab up. */
 export const MAX_PREVIEW_ROWS = 500;
 export const MAX_PREVIEW_COLS = 60;
 /** Workbooks with more tabs than this have the rest listed but not parsed. */
 export const MAX_PREVIEW_SHEETS = 12;
+/** Unzipped bytes one workbook may take in the tab. The XML of a real order sheet is a few MB; 50 MB
+ *  leaves room for big exports while a hostile zip (tiny file, gigabytes inside) is refused long
+ *  before it can freeze the tab. The backend allows more (100 MB a part, 160 MB in all) because it
+ *  reads on a server, not in someone's browser. */
+export const MAX_XLSX_UNZIPPED_BYTES = 50 * 1024 * 1024;
+/** A workbook has tens of parts; thousands is not a spreadsheet. */
+export const MAX_XLSX_ENTRIES = 2_000;
 
 export interface SheetTable {
   name: string;
@@ -275,6 +282,41 @@ function readSharedStrings(xml: string | undefined): string[] {
   );
 }
 
+/**
+ * Unzip only the XML parts under `xl/`, counting as it goes. The zip is fed in 16 KB slices, so a part
+ * that unzips past `maxBytes` is stopped within one slice (at most ~17 MB more), whatever size it
+ * declared. Throws when a limit is crossed or nothing readable is found.
+ */
+function unzipBounded(bytes: Uint8Array, maxBytes: number): Record<string, Uint8Array> {
+  const files: Record<string, Uint8Array> = {};
+  let declared = 0, actual = 0, entries = 0, refused = false;
+  const unzip = new Unzip((file) => {
+    if (++entries > MAX_XLSX_ENTRIES) refused = true;
+    // A part that is never started is never unzipped: images and the rest cost nothing.
+    if (refused || !/^xl\/.*\.(xml|rels)$/.test(file.name)) return;
+    if ((declared += file.originalSize ?? 0) > maxBytes) return void (refused = true);
+    const chunks: Uint8Array[] = [];
+    file.ondata = (err, chunk, final) => {
+      if (err) throw err;
+      if ((actual += chunk.length) > maxBytes) return void (refused = true);
+      chunks.push(chunk);
+      if (!final) return;
+      const out = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+      let at = 0;
+      for (const c of chunks) out.set(c, (at += c.length) - c.length);
+      files[file.name] = out;
+    };
+    file.start();
+  });
+  unzip.register(UnzipInflate);
+  const SLICE = 16 * 1024;
+  for (let i = 0; i < bytes.length && !refused; i += SLICE)
+    unzip.push(bytes.subarray(i, i + SLICE), i + SLICE >= bytes.length);
+  if (refused) throw new Error("This workbook is too large to preview.");
+  if (Object.keys(files).length === 0) throw new Error("Not a readable workbook.");
+  return files;
+}
+
 function decodePart(files: Record<string, Uint8Array>, path: string): string | undefined {
   const bytes = files[path];
   return bytes ? strFromU8(bytes) : undefined;
@@ -399,8 +441,12 @@ function finalizeTable(name: string, all: string[][], maxRows = MAX_PREVIEW_ROWS
  * zip — the caller turns that into the honest "we can't display this one" state rather than
  * pretending the sheet is empty.
  */
-export function parseXlsxWorkbook(bytes: Uint8Array, maxRows = MAX_PREVIEW_ROWS): SheetWorkbook {
-  const files = unzipSync(bytes);
+export function parseXlsxWorkbook(
+  bytes: Uint8Array,
+  maxRows = MAX_PREVIEW_ROWS,
+  maxBytes = MAX_XLSX_UNZIPPED_BYTES,
+): SheetWorkbook {
+  const files = unzipBounded(bytes, maxBytes);
   const shared = readSharedStrings(decodePart(files, "xl/sharedStrings.xml"));
   const styleKinds = readStyleKinds(decodePart(files, "xl/styles.xml"));
   const plan = readSheetPlan(files);

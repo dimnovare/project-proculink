@@ -67,6 +67,9 @@ const WRITER_FILES = [
   "ProcuLink.Api/Services/Documents/FlowDeletion.cs",
   // 2026-11-20, plan 25a: removing one document.
   "ProcuLink.Api/Services/Documents/DocumentRemoval.cs",
+  // 2026-12-12: lookup create/change/remove, and the pickup's refused-file row.
+  "ProcuLink.Api/Controllers/LookupsController.cs",
+  "ProcuLink.Api/Jobs/FlowPickupJob.cs",
 ] as const;
 
 const PROBE_REL = "ProcuLink.Api/Controllers/AuditController.cs";
