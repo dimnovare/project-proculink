@@ -44,8 +44,7 @@ const PINNED: Record<"/privacy" | "/terms" | "/aup" | "/dpa" | "/subprocessors" 
   // Re-pinned 2026-11-26 (terms ง5): the earlier paid plans moved under their own lead-in line, after Enterprise.
   // Re-pinned 2026-11-27 (legal polish): "In short" summary, sections renumbered 1-14, new 4 (account), 7 (confidentiality), 13 (general); support, AI provider, renewal, failed payment, objection and download lines; overage rules as a list; date line.
   // Re-pinned 2026-11-27 (open legal items): "In short" status sentence; 7 survival; 8 failed-payment pause; new 10 (indemnities), 13 (data when the agreement ends), 14 (force majeure); 12 pause line; 15 exceptions; 16 notices, transfer, invalid terms, no waiver, survival; sections renumbered 1-17.
-  // Re-pinned 2026-12-12 (yearly overage): section 8, "may be invoiced on termination" became "invoiced when the subscription renews or ends".
-  "/terms": "be732cd30804063f9cf7bebc2e957fdda70a8c3bbfd102a2e890a78f35952b56",
+  "/terms": "d0545c5c82fc9a793153b31f85b787e1577798a83a330a54807ba89d44143354",
   "/aup": "917a1e45c7f3775aad05ae6d74275ee63f522e4a2db5012bdecca0702f4c0fbf",
   // Re-pinned 2026-11-26 (release pass): ยง3 instructed disclosures, version 1.6.
   "/dpa": "a6cc19cf206af3bb271987f63a92532457cf72f677ab2491d56de8d2e086b585",
