@@ -60,7 +60,7 @@ Some failures are not tried again: the destination was deleted, its saved passwo
 
 ## Test a destination
 
-When you set up a new flow, **Save and send a test** saves the destination and sends a small file marked `TEST_` that holds no document data. An email subject starts with `[TEST]`, and a web request carries an `X-ProcuLink-Test` header. A Google Sheets test adds no rows: it checks that we can open the spreadsheet and the tab you chose. A passed test says what it proved: **Test file arrived** for SFTP, FTPS, S3, Google Drive and OneDrive, **Test accepted by the mail server** for email, **Test accepted by the web address** for a web address, and **Connection check passed** where no file is sent.
+When you set up a new flow, **Save and send a test** saves the destination and sends a small file marked `TEST_` that holds no document data. An email test goes only to your own address, never to the recipients, and its subject starts with `[TEST]`. A web request carries an `X-ProcuLink-Test` header. A Google Sheets test adds no rows: it checks that we can open the spreadsheet and the tab you chose. A passed test says what it proved: **Test file arrived** for SFTP, FTPS, S3, Google Drive and OneDrive, your own address for email, **Test accepted by the web address** for a web address, and **Connection check passed** where no file is sent.
 
 A file built from documentation needs a passing test before it can be created. That test sends the file made from a real document in the flow, so it holds that document's values.
 

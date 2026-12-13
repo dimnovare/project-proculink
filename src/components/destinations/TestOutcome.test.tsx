@@ -75,6 +75,12 @@ describe("TestOutcome", () => {
     expect(within(refused).getByRole("link", { name: "Show what couldn't be sent" })).toHaveAttribute("href", "/documents?show=failed");
   });
 
+  it("a passed email test says it went to the person who pressed Test", () => {
+    api.listDocumentPage.mockResolvedValue(page([]));
+    render(<QueryClientProvider client={new QueryClient()}><TestOutcome destinationId="dest-1" protocol="email" result={{ success: true, message: null, responseCode: 200, sentTo: "me@example.com" }} error={null} at={at} place="row" /></QueryClientProvider>);
+    expect(screen.getByRole("status")).toHaveTextContent("Test sent to you at me@example.com at 14:05.");
+  });
+
   it("a failed test says why and how to go on, and nothing is said about waiting documents while it is not known", async () => {
     render(<QueryClientProvider client={new QueryClient()}><TestOutcome destinationId="dest-3" protocol="sftp" result={{ success: false, message: "The server refused the login.", responseCode: null }} error={null} at={at} place="row" /></QueryClientProvider>);
     expect(screen.getByRole("alert")).toHaveTextContent("The test didn't arrive. The server refused the login. Press Edit to check the details, then test again.");

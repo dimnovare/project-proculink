@@ -160,7 +160,8 @@ export interface Destination {
 export interface DestinationRequest {
   name: string; protocol: string; config: Record<string, unknown>; credentials?: Record<string, unknown> | null;
 }
-export interface DestinationTestResult { success: boolean; message: string | null; responseCode: number | null }
+/** `sentTo`: where a passed email test went (always the person who pressed Test, never the recipients). */
+export interface DestinationTestResult { success: boolean; message: string | null; responseCode: number | null; sentTo?: string | null }
 export interface FlowIntake {
   id: string; kind: string; config: Record<string, unknown>; hasCredentials: boolean; isEnabled: boolean;
   address: string | null; lastRunAt: string | null; lastStatus: string | null; lastMessage: string | null;
