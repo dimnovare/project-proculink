@@ -75,10 +75,27 @@ function checkoutErrorCopy(error: unknown): string {
   return "Could not start checkout. Please try again, or contact support if it keeps happening.";
 }
 
+const isSubscriptionExists = (error: unknown) => error instanceof Error && error.message === "subscription_exists";
+
 /** The upgrade block's failure line — amber upsell for a gate, red box for a malfunction. */
-function CheckoutFailure({ error }: { error: unknown }) {
+function CheckoutFailure({ error, onManage, managePending, manageError }: {
+  error: unknown; onManage: () => void; managePending: boolean; manageError: unknown;
+}) {
   if (isPlanGate(error)) {
     return <PlanGateNotice error={error} capability="This plan change" />;
+  }
+  // The server refuses a second Checkout while a subscription already runs on this workspace's
+  // Stripe customer (a second page was paid first): the way on is that subscription, in Stripe.
+  if (isSubscriptionExists(error)) {
+    return (
+      <div role="alert" data-testid="checkout-error" className="flex flex-col items-start gap-2 text-[13px]">
+        <span>You already have a subscription. Change your plan in Stripe.</span>
+        <Button variant="secondary" onClick={onManage} disabled={managePending}>
+          {managePending ? "Opening..." : "Manage in Stripe"}
+        </Button>
+        {manageError != null && <span role="status" className="text-danger-text">{portalErrorCopy(manageError)}</span>}
+      </div>
+    );
   }
   return (
     <p role="alert" data-testid="checkout-error" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>
@@ -424,7 +441,7 @@ function PlanPanel({ status, flows }: { status: BillingStatus; flows: Use | null
           {extra && <Lines lead={extra[0]} sub={extra[1]} />}
           <Lines
             lead="A document counts once it has been read."
-            sub={`One we couldn't read is not counted.${status.stripeCustomerId != null ? " This is a running count: your Stripe invoice is the final amount." : ""}`}
+            sub={`One we couldn't read is not counted.${status.stripeSubscriptionId != null ? " This is a running count: your Stripe invoice is the final amount." : ""}`}
           />
         </div>
       </div>
@@ -622,7 +639,14 @@ export function BillingSection() {
                       </div>
                     </Card>
                   )}
-                  {checkoutMutation.isError && <CheckoutFailure error={checkoutMutation.error} />}
+                  {checkoutMutation.isError && (
+                    <CheckoutFailure
+                      error={checkoutMutation.error}
+                      onManage={openPortal}
+                      managePending={portalMutation.isPending}
+                      manageError={portalMutation.isError ? portalMutation.error : null}
+                    />
+                  )}
                   {top != null && (
                     <p className="m-0 text-[13px] text-ink-muted">
                       {status.stripeSubscriptionId != null && "An upgrade starts straight away: a new billing period begins that day, and the unused part of your current plan is credited. "}
@@ -649,7 +673,7 @@ export function BillingSection() {
                   <Button variant="secondary" className="self-start" onClick={openPortal} disabled={portalMutation.isPending}>
                     {portalMutation.isPending ? "Opening..." : "Manage in Stripe"}
                   </Button>
-                  {portalMutation.isError && (
+                  {portalMutation.isError && !isSubscriptionExists(checkoutMutation.error) && (
                     <p role="status" className="m-0 text-[13px] text-danger-text">{portalErrorCopy(portalMutation.error)}</p>
                   )}
                 </>
