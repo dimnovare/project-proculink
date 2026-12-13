@@ -196,6 +196,10 @@ export function buildContentSecurityPolicy(env: CspEnv): string {
     ]),
     // The PDF.js worker (same-origin, bundled) and Clerk's blob workers.
     "worker-src": ["'self'", "blob:"],
+    // Safari before 15.5 ignores worker-src and checks workers against child-src, which
+    // would fall back to default-src and refuse Clerk's blob: worker on /sign-in
+    // (production report, Mobile Safari 15.4). Frames still obey frame-src above.
+    "child-src": ["'self'", "blob:"],
     "manifest-src": ["'self'"],
   };
 
