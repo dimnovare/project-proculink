@@ -131,7 +131,7 @@ const FOLD_HINT: Record<string, string> = {
 const FILES = "The test file's name starts with TEST_, so it is easy to spot.";
 const TEST_NOTE: Record<string, string> = {
   sftp: FILES, ftps: FILES, s3: FILES, google_drive: FILES, microsoft_onedrive: FILES,
-  email: "The test email's subject starts with [TEST], so it is easy to spot.",
+  email: "A test goes to your own address, not to the recipients. Its subject starts with [TEST].",
   http: "The test request carries the header X-ProcuLink-Test, so it is easy to spot.",
   google_sheets: "The test checks that ProcuLink can open the spreadsheet and the tab you chose. It adds no rows.",
   ksef: "A test only signs in to KSeF with your token. It never sends an invoice.",

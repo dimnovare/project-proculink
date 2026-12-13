@@ -53,7 +53,7 @@ export function TestOutcome({ destinationId, protocol, result, error, at, place,
         {protocol === "ksef" || protocol === "b2brouter" ? reason : <>
           {protocol === "google_sheets"
             ? `We could open the spreadsheet and the tab${moment ? ` ${moment}` : ""}. No rows were added.`
-            : `${testPassedWords(protocol)}${moment ? ` ${moment}` : ""}.`}
+            : `${protocol === "email" && result.sentTo ? `Test sent to you at ${result.sentTo}` : testPassedWords(protocol)}${moment ? ` ${moment}` : ""}.`}
           {reason && <> <span>{reason}</span></>}
         </>}
       </StatusNotice>
