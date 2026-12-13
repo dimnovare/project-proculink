@@ -276,6 +276,9 @@ export default defineConfig({
       // RAM (8 GB on the 16 GB CI runner); CI gets 75%. Locally Next's default stands.
       ...(process.env.CI && !process.env.NODE_OPTIONS ? { NODE_OPTIONS: "--max-old-space-size=12288" } : {}),
       PROCULINK_QA_BYPASS_AUTH: "true",
+      // Every spec runs under the ENFORCED policy (src/lib/security/csp.ts), so a page or
+      // flow the policy would break in production fails here, not on proculink.eu.
+      CSP_MODE: "enforce",
       // Browser-visible twin of the backend bypass: lets the Next client enable
       // data queries without a Clerk session (see useQueriesEnabled / isQaBypass).
       // Test-only — never set in production builds.

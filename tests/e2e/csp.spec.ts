@@ -6,8 +6,8 @@ import { test, expect, type Page, type Response } from "@playwright/test";
  * Two jobs:
  *  1. the security headers are actually on the response (they are built in
  *     src/lib/security/csp.ts and wired through next.config.ts headers()),
- *  2. walking the real pages produces ZERO policy violations — so the day
- *     CSP_MODE is flipped to "enforce" nothing on these routes breaks.
+ *  2. walking the real pages produces ZERO policy violations under the enforced
+ *     policy (playwright.config.ts sets CSP_MODE=enforce for every spec).
  *
  * Runs against `next dev` (see playwright.config.ts), so the policy under test
  * is the dev variant: same allowlist plus 'unsafe-eval' and ws: for HMR.
@@ -126,11 +126,13 @@ test.describe("Security headers", () => {
     expect(enforced).toContain("object-src 'none'");
     expect(enforced).toContain("base-uri 'self'");
 
-    // In the default (report-only) mode the full policy is measured, not enforced.
-    const full = headers["content-security-policy-report-only"] ?? enforced;
-    expect(full).toContain("script-src");
-    expect(full).toContain("connect-src");
-    expect(full).toContain("https://challenges.cloudflare.com");
+    // playwright.config.ts sets CSP_MODE=enforce, so the FULL policy is the enforced
+    // header and every spec in the suite runs under it. A report-only header here
+    // would mean the suite measured nothing it could break.
+    expect(headers["content-security-policy-report-only"]).toBeUndefined();
+    expect(enforced).toContain("script-src");
+    expect(enforced).toContain("connect-src");
+    expect(enforced).toContain("https://challenges.cloudflare.com");
   });
 
   test("protected app routes get the same headers as marketing", async ({ page }) => {

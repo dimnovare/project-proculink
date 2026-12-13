@@ -119,6 +119,9 @@ describe("buildContentSecurityPolicy", () => {
     expect(d["default-src"]).toEqual(["'self'"]);
     // The service worker and the manifest are same-origin files (spec section 8).
     expect(d["worker-src"]).toEqual(["'self'", "blob:"]);
+    // Safari before 15.5 has no worker-src and falls back to child-src: without this,
+    // Clerk's blob: worker on /sign-in is refused there (production CSP report, Nov 2026).
+    expect(d["child-src"]).toEqual(["'self'", "blob:"]);
     expect(d["manifest-src"]).toEqual(["'self'"]);
   });
 
