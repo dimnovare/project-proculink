@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SignUp } from "@clerk/nextjs";
 import { AuthShell, AuthHeading, AUTH_FOOT, AUTH_LINK, clerkAppearance } from "@/components/auth/AuthSurface";
 import { ClerkAvailabilityGate } from "@/components/bridge/ClerkAvailabilityGate";
+import { useCopy } from "@/i18n/useCopy";
 import { PLAN_BY_ID, TRIAL_DAYS } from "@/lib/plans";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,6 +26,7 @@ const TRIAL_OFFER = `Free for ${TRIAL.priceCadence}\u00a0· ${TRIAL.orderLimit} 
    the clipped notch rendered on the first screen a new buyer sees. */
 
 export default function SignUpPage() {
+  const { c, rich } = useCopy("auth");
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
     return (
       <AuthShell variant="sign-up">
@@ -54,28 +56,46 @@ export default function SignUpPage() {
     // every marketing "Start for free" call to action does.
     <ClerkAvailabilityGate surface="auth">
       <AuthShell variant="sign-up">
-        <AuthHeading title="Start your free trial" sub={TRIAL_OFFER} />
+        <AuthHeading
+          title={c("signUpTitle", "Start your free trial")}
+          sub={c("trialOffer", TRIAL_OFFER, { days: TRIAL_DAYS, docs: String(TRIAL.orderLimit), flows: String(TRIAL.flowLimit) })}
+        />
         <SignUp
           appearance={clerkAppearance}
           fallbackRedirectUrl="/onboarding/select-organization"
           signInFallbackRedirectUrl="/onboarding/select-organization"
         />
         <p className={AUTH_FOOT}>
-          By creating an account you agree to the{" "}
-          <Link href="/terms" className={AUTH_LINK}>
-            Terms
-          </Link>{" "}
-          and the{" "}
-          <Link href="/privacy" className={AUTH_LINK}>
-            Privacy policy
-          </Link>
-          .
+          {rich(
+            "agree",
+            <>
+              By creating an account you agree to the{" "}
+              <Link href="/terms" className={AUTH_LINK}>
+                Terms
+              </Link>{" "}
+              and the{" "}
+              <Link href="/privacy" className={AUTH_LINK}>
+                Privacy policy
+              </Link>
+              .
+            </>,
+            {
+              terms: (t) => <Link href="/terms" className={AUTH_LINK}>{t}</Link>,
+              privacy: (t) => <Link href="/privacy" className={AUTH_LINK}>{t}</Link>,
+            },
+          )}
         </p>
         <p className="mt-2 text-[14px] leading-[1.5] text-ink-muted">
-          Rather talk first?{" "}
-          <Link href="/book-demo" className={AUTH_LINK}>
-            Talk to us
-          </Link>
+          {rich(
+            "talkFirst",
+            <>
+              Rather talk first?{" "}
+              <Link href="/book-demo" className={AUTH_LINK}>
+                Talk to us
+              </Link>
+            </>,
+            { link: (t) => <Link href="/book-demo" className={AUTH_LINK}>{t}</Link> },
+          )}
         </p>
       </AuthShell>
     </ClerkAvailabilityGate>

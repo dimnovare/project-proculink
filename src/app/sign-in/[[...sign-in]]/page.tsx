@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SignIn } from "@clerk/nextjs";
 import { AuthShell, AuthHeading, AUTH_FOOT, AUTH_LINK, clerkAppearance } from "@/components/auth/AuthSurface";
 import { ClerkAvailabilityGate } from "@/components/bridge/ClerkAvailabilityGate";
+import { useCopy } from "@/i18n/useCopy";
 
 /* The shell, the brand panel and the Clerk appearance object live in
    @/components/auth/AuthSurface and are shared with /sign-up. What is left here
@@ -9,6 +10,7 @@ import { ClerkAvailabilityGate } from "@/components/bridge/ClerkAvailabilityGate
    heading, and where a completed sign-in goes. */
 
 export default function SignInPage() {
+  const { c, rich } = useCopy("auth");
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
     return (
       <AuthShell variant="sign-in">
@@ -40,17 +42,26 @@ export default function SignInPage() {
     // bounds the wait and replaces the page with an explanation instead.
     <ClerkAvailabilityGate surface="auth">
       <AuthShell variant="sign-in">
-        <AuthHeading title="Welcome back" sub="Sign in to your ProcuLink workspace." />
+        <AuthHeading
+          title={c("signInTitle", "Welcome back")}
+          sub={c("signInSub", "Sign in to your ProcuLink workspace.")}
+        />
         <SignIn
           appearance={clerkAppearance}
           fallbackRedirectUrl="/onboarding/select-organization"
           signUpFallbackRedirectUrl="/onboarding/select-organization"
         />
         <p className={AUTH_FOOT}>
-          Can&apos;t get in?{" "}
-          <Link href="/support" className={AUTH_LINK}>
-            Contact support
-          </Link>
+          {rich(
+            "cantGetIn",
+            <>
+              Can&apos;t get in?{" "}
+              <Link href="/support" className={AUTH_LINK}>
+                Contact support
+              </Link>
+            </>,
+            { link: (t) => <Link href="/support" className={AUTH_LINK}>{t}</Link> },
+          )}
         </p>
       </AuthShell>
     </ClerkAvailabilityGate>
