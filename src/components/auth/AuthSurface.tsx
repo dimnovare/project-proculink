@@ -30,6 +30,7 @@
 import Link from "next/link";
 import { ProcuLinkMark } from "@/components/bridge/DSPrimitives";
 import { CsvFile } from "@/components/marketing/sitePictures";
+import { useCopy } from "@/i18n/useCopy";
 import { SITE_TAGLINE } from "@/lib/seo";
 
 type FeatureKind = "file" | "check" | "clock";
@@ -50,6 +51,7 @@ export const AUTH_VALUE_CLAIMS: { kind: FeatureKind; label: string }[] = [
 
 /** The qualified storage line, shown on both the desktop panel and the mobile stack. */
 function TrustLine({ tone }: { tone: Tone }) {
+  const { c } = useCopy("footer");
   return (
     <p className={`m-0 text-[13px] ${tone === "onNavy" ? "text-navy-muted" : "text-ink-faint"}`}>
       {/* Same qualified line as the marketing footers, and linked for the same
@@ -58,9 +60,9 @@ function TrustLine({ tone }: { tone: Tone }) {
           subprocessors). Storage is the part that is true, and /security carries
           the rest of the answer. */}
       <Link href="/security" className="text-inherit underline underline-offset-2">
-        EU-region document storage
+        {c("storage", "EU-region document storage")}
       </Link>
-      , AES-GCM at rest.
+      {c("atRest", ", AES-GCM at rest")}.
     </p>
   );
 }
@@ -103,17 +105,18 @@ function FeatureIcon({ kind }: { kind: FeatureKind }) {
 }
 
 function Claims({ tone }: { tone: Tone }) {
+  const labels = useCopy("auth").list("claims", AUTH_VALUE_CLAIMS.map((f) => f.label));
   return (
     <ul className={`m-0 flex list-none flex-col gap-3.5 p-0 text-[15px] ${tone === "onNavy" ? "text-navy-text" : "text-ink-muted"}`}>
-      {AUTH_VALUE_CLAIMS.map((f) => (
-        <li key={f.label} className="flex items-center gap-3">
+      {AUTH_VALUE_CLAIMS.map((f, i) => (
+        <li key={f.kind} className="flex items-center gap-3">
           <span
             aria-hidden="true"
             className={`flex size-[30px] shrink-0 items-center justify-center rounded-lg text-brand-blue-bright ${tone === "onNavy" ? "bg-navy-surface" : "bg-surface-2"}`}
           >
             <FeatureIcon kind={f.kind} />
           </span>
-          {f.label}
+          {labels[i]}
         </li>
       ))}
     </ul>
@@ -124,6 +127,7 @@ function Claims({ tone }: { tone: Tone }) {
  *  Desktop only; the claims and trust line are re-expressed under the form below lg
  *  by <AuthValueStack>. */
 function AuthBrandPanel() {
+  const { c } = useCopy("auth");
   return (
     <aside className="hidden flex-col gap-10 bg-navy p-12 text-surface lg:flex">
       <Link href="/" className="inline-flex items-center gap-2.5 text-[17px] font-bold text-surface no-underline">
@@ -132,7 +136,7 @@ function AuthBrandPanel() {
       </Link>
       <div className="mt-auto flex max-w-[440px] flex-col gap-8">
         <h2 className="m-0 max-w-[14ch] font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-surface">
-          {SITE_TAGLINE}
+          {c("tagline", SITE_TAGLINE)}
         </h2>
         <Claims tone="onNavy" />
         <div aria-hidden="true" className="text-ink">

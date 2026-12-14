@@ -340,7 +340,8 @@
   },
   "legal": {
     "englishOnly": "Ta strona jest dostępna wyłącznie w języku angielskim. Wiążąca jest wersja angielska.",
-    "helpEnglishOnly": "Artykuły pomocy są na razie dostępne po angielsku."
+    "helpEnglishOnly": "Artykuły pomocy są na razie dostępne po angielsku.",
+    "changelogEnglishOnly": "Lista zmian jest dostępna tylko po angielsku."
   },
   "howItWorks": {
     "intake": {
@@ -1160,5 +1161,27 @@
     "guideThanksNo": "Dziękujemy. Napisz do pomocy, na którym kroku się zgubiłeś, a poprawimy przewodnik.",
     "ifThisFails": "Jeśli to nie zadziała",
     "youllNeed": "Czego potrzebujesz"
+  },
+  "auth": {
+    "tagline": "Dowolny dokument na wejściu. Czyste dane na wyjściu.",
+    "claims": [
+      "Korzystaj z dokumentów, które już otrzymujesz",
+      "Sprawdzaj wszystko, czego nie jesteśmy pewni, zanim zostanie wysłane",
+      "Zachowaj pełną historię każdego dokumentu"
+    ],
+    "signUpTitle": "Wypróbuj bezpłatnie",
+    "trialOffer": "Bezpłatnie przez {days} dni · dokumenty: {docs} · obiegi: {flows} · bez karty płatniczej",
+    "agree": "Zakładając konto, akceptujesz <terms>Regulamin</terms> i <privacy>Politykę prywatności</privacy>.",
+    "talkFirst": "Wolisz najpierw porozmawiać? <link>Porozmawiaj z nami</link>",
+    "signInTitle": "Witaj ponownie",
+    "signInSub": "Zaloguj się do swojego obszaru roboczego ProcuLink.",
+    "cantGetIn": "Nie możesz się zalogować? <link>Skontaktuj się ze wsparciem</link>"
+  },
+  "cookies": {
+    "label": "Zgoda na pliki cookie",
+    "short": "Używamy plików cookie, aby utrzymać Twoje zalogowanie. Czy możemy też używać analitycznych plików cookie, aby ulepszać ProcuLink? <link>Polityka prywatności</link>",
+    "long": "ProcuLink używa funkcjonalnych plików cookie, aby utrzymać Twoje zalogowanie, oraz opcjonalnych analitycznych plików cookie, aby ulepszać produkt. Nie używamy reklam ani śledzenia między witrynami. <link>Zobacz naszą Politykę prywatności</link>.",
+    "reject": "Odrzuć",
+    "accept": "Zezwól na analitykę"
   }
 }

@@ -340,7 +340,8 @@
   },
   "legal": {
     "englishOnly": "Diese Seite ist nur auf Englisch verfügbar. Die englische Fassung ist verbindlich.",
-    "helpEnglishOnly": "Hilfeartikel sind vorerst nur auf Englisch verfügbar."
+    "helpEnglishOnly": "Hilfeartikel sind vorerst nur auf Englisch verfügbar.",
+    "changelogEnglishOnly": "Das Änderungsprotokoll ist nur auf Englisch verfügbar."
   },
   "howItWorks": {
     "intake": {
@@ -1160,5 +1161,27 @@
     "guideThanksNo": "Danke. Sagen Sie dem Support, bei welchem Schritt Sie nicht weiterkamen, dann verbessern wir die Anleitung.",
     "ifThisFails": "Wenn es nicht klappt",
     "youllNeed": "Das brauchen Sie"
+  },
+  "auth": {
+    "tagline": "Jedes Dokument rein. Saubere Daten raus.",
+    "claims": [
+      "Nutzen Sie die Dokumente, die Sie ohnehin bekommen",
+      "Prüfen Sie alles, bei dem wir unsicher sind, bevor es gesendet wird",
+      "Behalten Sie den vollständigen Verlauf jedes Dokuments"
+    ],
+    "signUpTitle": "Kostenlos testen",
+    "trialOffer": "{days} Tage kostenlos · {docs} Dokumente · {flows} Abläufe · keine Kreditkarte",
+    "agree": "Mit der Kontoerstellung stimmen Sie den <terms>AGB</terms> und der <privacy>Datenschutzerklärung</privacy> zu.",
+    "talkFirst": "Lieber erst sprechen? <link>Mit uns sprechen</link>",
+    "signInTitle": "Willkommen zurück",
+    "signInSub": "Melden Sie sich bei Ihrem ProcuLink-Arbeitsbereich an.",
+    "cantGetIn": "Sie kommen nicht hinein? <link>Support kontaktieren</link>"
+  },
+  "cookies": {
+    "label": "Cookie-Einwilligung",
+    "short": "Wir verwenden Cookies, damit Sie angemeldet bleiben. Dürfen wir auch Analyse-Cookies verwenden, um ProcuLink zu verbessern? <link>Datenschutzerklärung</link>",
+    "long": "ProcuLink verwendet funktionale Cookies, damit Sie angemeldet bleiben, und optionale Analyse-Cookies, um das Produkt zu verbessern. Wir nutzen keine Werbung und kein seitenübergreifendes Tracking. <link>Zur Datenschutzerklärung</link>.",
+    "reject": "Ablehnen",
+    "accept": "Analyse erlauben"
   }
 }

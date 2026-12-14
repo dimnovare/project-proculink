@@ -340,7 +340,8 @@
   },
   "legal": {
     "englishOnly": "Cette page n’est disponible qu’en anglais. La version anglaise fait foi.",
-    "helpEnglishOnly": "Les articles d’aide sont pour l’instant en anglais."
+    "helpEnglishOnly": "Les articles d’aide sont pour l’instant en anglais.",
+    "changelogEnglishOnly": "Les nouveautés sont publiées en anglais uniquement."
   },
   "howItWorks": {
     "intake": {
@@ -1160,5 +1161,27 @@
     "guideThanksNo": "Merci. Dites à l’assistance à quelle étape vous avez décroché, et nous corrigerons le guide.",
     "ifThisFails": "En cas de problème",
     "youllNeed": "Ce qu’il vous faut"
+  },
+  "auth": {
+    "tagline": "Tout type de document en entrée. Des données propres en sortie.",
+    "claims": [
+      "Utilisez les documents que vous recevez déjà",
+      "Vérifiez tout ce dont nous ne sommes pas sûrs avant l’envoi",
+      "Gardez l’historique complet de chaque document"
+    ],
+    "signUpTitle": "Commencer l’essai gratuit",
+    "trialOffer": "Gratuit pendant {days} jours · {docs} documents · {flows} flux · sans carte bancaire",
+    "agree": "En créant un compte, vous acceptez les <terms>Conditions générales</terms> et la <privacy>Politique de confidentialité</privacy>.",
+    "talkFirst": "Vous préférez en parler d’abord ? <link>Nous contacter</link>",
+    "signInTitle": "Bon retour parmi nous",
+    "signInSub": "Connectez-vous à votre espace de travail ProcuLink.",
+    "cantGetIn": "Impossible de vous connecter ? <link>Contacter l’assistance</link>"
+  },
+  "cookies": {
+    "label": "Consentement aux cookies",
+    "short": "Nous utilisons des cookies pour que vous restiez connecté. Pouvons-nous aussi utiliser des cookies de mesure d’audience pour améliorer ProcuLink ? <link>Politique de confidentialité</link>",
+    "long": "ProcuLink utilise des cookies fonctionnels pour que vous restiez connecté, et des cookies de mesure d’audience facultatifs pour améliorer le produit. Nous n’utilisons ni publicité ni suivi entre sites. <link>Voir notre politique de confidentialité</link>.",
+    "reject": "Refuser",
+    "accept": "Accepter la mesure d’audience"
   }
 }

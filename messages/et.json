@@ -340,7 +340,8 @@
   },
   "legal": {
     "englishOnly": "See leht on saadaval ainult inglise keeles. Siduv on ingliskeelne versioon.",
-    "helpEnglishOnly": "Abiartiklid on praegu inglise keeles."
+    "helpEnglishOnly": "Abiartiklid on praegu inglise keeles.",
+    "changelogEnglishOnly": "Uuendused on ainult inglise keeles."
   },
   "howItWorks": {
     "intake": {
@@ -1160,5 +1161,27 @@
     "guideThanksNo": "Aitäh. Öelge toele, millise sammu juures te eksisite, ja me parandame juhendi.",
     "ifThisFails": "Kui see ei õnnestu",
     "youllNeed": "Vaja läheb"
+  },
+  "auth": {
+    "tagline": "Iga dokument sisse. Puhtad andmed välja.",
+    "claims": [
+      "Kasutage dokumente, mida te juba saate",
+      "Kontrollige enne saatmist kõike, milles me kindlad pole",
+      "Hoidke iga dokumendi täielik ajalugu alles"
+    ],
+    "signUpTitle": "Alusta tasuta prooviperioodi",
+    "trialOffer": "{days} päeva tasuta · {docs} dokumenti · {flows} töövoogu · pangakaarti pole vaja",
+    "agree": "Konto luues nõustute <terms>kasutustingimustega</terms> ja <privacy>privaatsuspoliitikaga</privacy>.",
+    "talkFirst": "Soovite enne rääkida? <link>Võta meiega ühendust</link>",
+    "signInTitle": "Tere tulemast tagasi",
+    "signInSub": "Logige sisse oma ProcuLinki tööruumi.",
+    "cantGetIn": "Ei pääse sisse? <link>Võta ühendust kasutajatoega</link>"
+  },
+  "cookies": {
+    "label": "Küpsiste nõusolek",
+    "short": "Kasutame küpsiseid, et hoida teid sisselogituna. Kas võime kasutada ka analüüsiküpsiseid, et ProcuLinki paremaks teha? <link>Privaatsuspoliitika</link>",
+    "long": "ProcuLink kasutab funktsionaalseid küpsiseid, et hoida teid sisselogituna, ja valikulisi analüüsiküpsiseid toote parandamiseks. Me ei kasuta reklaami ega saitideülest jälgimist. <link>Vaadake meie privaatsuspoliitikat</link>.",
+    "reject": "Keeldu",
+    "accept": "Luba analüüs"
   }
 }
