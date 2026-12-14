@@ -42,10 +42,11 @@ type Tone = "onNavy" | "onLight";
    The first sign-up a buyer makes is a decision about risk, not throughput, so the
    claims answer the three questions that decide it: will my own files work, will
    anything be sent without me, and will I have a record. Each one is true on every
-   plan, the trial included. */
+   plan, the trial included, and under every check setting: a "Check nothing" flow still
+   marks what we're unsure of, it just does not wait (src/lib/deliveryMode.ts). */
 export const AUTH_VALUE_CLAIMS: { kind: FeatureKind; label: string }[] = [
   { kind: "file", label: "Use the documents you already get" },
-  { kind: "check", label: "Check anything we're unsure of before it's sent" },
+  { kind: "check", label: "Anything we're unsure of is marked, and you choose what waits" },
   { kind: "clock", label: "Keep a complete history of every document" },
 ];
 
