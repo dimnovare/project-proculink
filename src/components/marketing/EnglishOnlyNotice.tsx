@@ -15,13 +15,17 @@ export function EnglishOnly({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { locale, c } = useCopy("legal");
   const help = /^\/help(\/|$)/.test(pathname ?? "");
-  if (locale === "en" || !(help || ENGLISH_ONLY_PATHS.includes(pathname ?? ""))) return <>{children}</>;
+  // The changelog is a dated record, kept as written: English, and not a binding text.
+  const changelog = pathname === "/changelog";
+  if (locale === "en" || !(help || changelog || ENGLISH_ONLY_PATHS.includes(pathname ?? ""))) return <>{children}</>;
   return (
     <>
       <p role="note" className="m-0 border-b border-border bg-surface-2 px-6 py-3 text-center text-[15px] text-ink">
         {help
           ? c("helpEnglishOnly", "Help articles are in English for now.")
-          : c("englishOnly", "This page is available in English only. The English version is binding.")}
+          : changelog
+            ? c("changelogEnglishOnly", "The changelog is in English only.")
+            : c("englishOnly", "This page is available in English only. The English version is binding.")}
       </p>
       <div lang="en">{children}</div>
     </>
