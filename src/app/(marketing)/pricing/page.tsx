@@ -129,7 +129,7 @@ export default function PricingPage() {
 
           <Card as="article" edge="none" pad="clamp(24px,3vw,36px) clamp(20px,3.4vw,40px)" data-plans={TRIAL.id} className="flex flex-wrap items-center gap-x-10 gap-y-5">
             <div className="flex flex-col gap-2">
-              <h2 className={SITE.h3}>{TRIAL.name}</h2>
+              <h2 className={SITE.h3}>{c("trialName", TRIAL.name)}</h2>
               <p className="font-display text-[clamp(34px,3.6vw,48px)] font-semibold leading-none tracking-[-0.02em] text-brand-green-deep">
                 {c("trialPrice", `${TRIAL.priceLabel} for ${TRIAL_DAYS} days`, { days: TRIAL_DAYS })}
               </p>

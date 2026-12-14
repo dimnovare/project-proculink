@@ -238,6 +238,7 @@
     "lead": "Każdy plan obejmuje wszystkie sposoby przyjmowania dokumentów, wszystkie typy plików i wszystkie kontrole. Plany różnią się wyłącznie liczbą przetwarzanych dokumentów i liczbą skonfigurowanych obiegów.",
     "flowSentence": "Obieg to ustawienia dla jednego rodzaju otrzymywanych dokumentów, konfigurowane raz: co odczytać, jaki plik utworzyć i dokąd go wysłać. Większości zespołów wystarcza jeden obieg na każdy typ dokumentu.",
     "unit": "Dokument to jeden plik liczący do {pages} stron. Dłuższy plik liczy się jako jeden dokument za każde {pages} stron, a z jednego pliku odczytujemy do {max} stron.",
+    "trialName": "Okres próbny",
     "trialPrice": "Bezpłatnie przez {days} dni",
     "trialLimits": "Dokumenty: {docs}, obiegi: {flows}, bez karty płatniczej.",
     "trialEnds": "Po zakończeniu okresu próbnego obszar roboczy przechodzi w tryb tylko do odczytu, dopóki nie wybierzesz planu.",
@@ -334,10 +335,12 @@
     "loading": "Wczytywanie…",
     "yourWorkspace": "Twój obszar roboczy",
     "needsYouOne": "do sprawdzenia: {count}",
-    "needsYouMany": "do sprawdzenia: {count}"
+    "needsYouMany": "do sprawdzenia: {count}",
+    "screensEnglish": "Menu są przetłumaczone. Ekrany są na razie po angielsku."
   },
   "legal": {
-    "englishOnly": "Ta strona jest dostępna wyłącznie w języku angielskim. Wiążąca jest wersja angielska."
+    "englishOnly": "Ta strona jest dostępna wyłącznie w języku angielskim. Wiążąca jest wersja angielska.",
+    "helpEnglishOnly": "Artykuły pomocy są na razie dostępne po angielsku."
   },
   "howItWorks": {
     "intake": {

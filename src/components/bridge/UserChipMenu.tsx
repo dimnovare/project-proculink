@@ -283,7 +283,13 @@ export function UserChipMenu({ collapsed, onNavigate, placement = "up", onLight 
               onClick={() => setLangOpen((v) => !v)}
             >
               <Globe size={14} strokeWidth={1.9} aria-hidden />
-              <span className="flex-1">{c("language", "Language")}</span>
+              <span className="flex flex-1 flex-col">
+                {c("language", "Language")}
+                {/* App chrome is translated, screens are not (they carry lang="en"): say so. */}
+                {locale !== "en" && (
+                  <span className="text-[11.5px] font-normal text-ink-muted">{c("screensEnglish", "Menus are translated. Screens are in English for now.")}</span>
+                )}
+              </span>
               <span className="text-ink-muted">{ENDONYMS[locale]}</span>
               <ChevronDown size={14} aria-hidden className={langOpen ? "rotate-180" : undefined} />
             </button>

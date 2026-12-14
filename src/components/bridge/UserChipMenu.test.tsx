@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ConfirmProvider } from "@/components/ui/confirm";
+import { NextIntlClientProvider } from "next-intl";
+import de from "../../../messages/de.json";
 import { UserChipMenu } from "./UserChipMenu";
 
 const signOut = vi.fn(async () => {});
@@ -59,4 +61,14 @@ it("names itself on a light page, where it stands alone; the top bar's chip stay
   expect(screen.getByRole("button", { name: /Open account menu/ })).toHaveTextContent("AEAccount");
   rerender(<ConfirmProvider><UserChipMenu collapsed placement="down" /></ConfirmProvider>);
   expect(screen.getByRole("button", { name: /Open account menu/ })).not.toHaveTextContent("Account");
+});
+
+it("in another language, says the screens stay English; in English it says nothing", () => {
+  const { unmount } = render(<NextIntlClientProvider locale="de" messages={de}><ConfirmProvider><UserChipMenu collapsed placement="down" /></ConfirmProvider></NextIntlClientProvider>);
+  fireEvent.click(screen.getByRole("button", { name: /Kontomenü öffnen/ }));
+  expect(within(screen.getByRole("menu")).getByText(de.app.screensEnglish)).toBeInTheDocument();
+  unmount();
+  render(<ConfirmProvider><UserChipMenu collapsed placement="down" /></ConfirmProvider>);
+  fireEvent.click(screen.getByRole("button", { name: /Open account menu/ }));
+  expect(within(screen.getByRole("menu")).queryByText(/Screens are in English/)).toBeNull();
 });

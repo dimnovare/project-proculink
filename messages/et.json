@@ -238,6 +238,7 @@
     "lead": "Igas paketis on kõik dokumentide saatmise viisid, kõik failitüübid ja kõik kontrollid. Paketid erinevad ainult selle poolest, mitu dokumenti töötlete ja mitu töövoogu seadistate.",
     "flowSentence": "Töövoog on ühe teile saabuva dokumendiliigi seadistus, mis tehakse üks kord: mida lugeda, millist faili koostada ja kuhu see saata. Enamikul meeskondadest piisab ühest töövoost dokumendiliigi kohta.",
     "unit": "Üks dokument on fail, milles on kuni {pages} lehekülge. Pikemat faili arvestatakse iga {pages} lehekülje kohta ühe dokumendina ja ühest failist loeme kuni {max} lehekülge.",
+    "trialName": "Prooviperiood",
     "trialPrice": "{days} päeva tasuta",
     "trialLimits": "{docs} dokumenti, {flows} töövoogu, pangakaarti pole vaja.",
     "trialEnds": "Prooviperioodi lõppedes on tööruum ainult lugemiseks, kuni valite paketi.",
@@ -334,10 +335,12 @@
     "loading": "Laadimine…",
     "yourWorkspace": "Teie tööruum",
     "needsYouOne": "{count} ootab teid",
-    "needsYouMany": "{count} ootavad teid"
+    "needsYouMany": "{count} ootavad teid",
+    "screensEnglish": "Menüüd on tõlgitud. Ekraanid on praegu inglise keeles."
   },
   "legal": {
-    "englishOnly": "See leht on saadaval ainult inglise keeles. Siduv on ingliskeelne versioon."
+    "englishOnly": "See leht on saadaval ainult inglise keeles. Siduv on ingliskeelne versioon.",
+    "helpEnglishOnly": "Abiartiklid on praegu inglise keeles."
   },
   "howItWorks": {
     "intake": {

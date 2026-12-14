@@ -238,6 +238,7 @@
     "lead": "Jeder Tarif enthält alle Eingangswege, alle Dateitypen und alle Prüfungen. Die Tarife unterscheiden sich nur darin, wie viele Dokumente Sie verarbeiten und wie viele Abläufe Sie einrichten können.",
     "flowSentence": "Ein Ablauf steht für eine Dokumentart, die Sie erhalten, und wird einmal eingerichtet: was gelesen wird, welche Datei entsteht und wohin sie geht. Die meisten Teams brauchen einen Ablauf pro Dokumentart.",
     "unit": "Ein Dokument ist eine Datei mit bis zu {pages} Seiten. Längere Dateien zählen je angefangene {pages} Seiten einmal. Pro Datei lesen wir bis zu {max} Seiten.",
+    "trialName": "Testphase",
     "trialPrice": "{days} Tage kostenlos",
     "trialLimits": "{docs} Dokumente, {flows} Abläufe, keine Kreditkarte.",
     "trialEnds": "Nach der Testphase ist Ihr Arbeitsbereich schreibgeschützt, bis Sie einen Tarif wählen.",
@@ -334,10 +335,12 @@
     "loading": "Wird geladen…",
     "yourWorkspace": "Ihr Arbeitsbereich",
     "needsYouOne": "{count} wartet auf Sie",
-    "needsYouMany": "{count} warten auf Sie"
+    "needsYouMany": "{count} warten auf Sie",
+    "screensEnglish": "Menüs sind übersetzt. Die Bildschirme sind vorerst auf Englisch."
   },
   "legal": {
-    "englishOnly": "Diese Seite ist nur auf Englisch verfügbar. Die englische Fassung ist verbindlich."
+    "englishOnly": "Diese Seite ist nur auf Englisch verfügbar. Die englische Fassung ist verbindlich.",
+    "helpEnglishOnly": "Hilfeartikel sind vorerst nur auf Englisch verfügbar."
   },
   "howItWorks": {
     "intake": {

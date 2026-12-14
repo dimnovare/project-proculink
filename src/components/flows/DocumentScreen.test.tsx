@@ -10,6 +10,7 @@ import { DocumentScreen, TABLET_FILL } from "./DocumentScreen";
 const replace = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace, push: vi.fn() }) }));
 vi.mock("@/hooks/useQueriesEnabled", () => ({ useTenantQueriesEnabled: () => true }));
+vi.mock("@clerk/nextjs", () => ({ useOrganization: () => ({ memberships: { data: [{ publicUserData: { userId: "user_1", firstName: "Alex", lastName: "Example" } }] } }) }));
 
 const api = vi.hoisted(() => ({
   getDocument: vi.fn(), editDocumentValues: vi.fn(), getDocumentHistory: vi.fn(),
@@ -211,6 +212,7 @@ describe("DocumentScreen", () => {
 
     it("makes the file on a download-only flow and stays, with Download as the way on", async () => {
       arrange("stored");
+      api.getDocumentHistory.mockResolvedValueOnce([]).mockResolvedValue([{ action: "document.sent", at: "2026-12-01T10:00:00Z", userId: "user_1", payload: { queued: 0 } }]);
       renderScreen();
       fireEvent.click(within(await screen.findByTestId("review-header-actions")).getByRole("button", { name: "Make the file" }));
       await waitFor(() => expect(within(screen.getByTestId("review-header-actions")).getByText("File ready")).toBeInTheDocument());
@@ -219,6 +221,9 @@ describe("DocumentScreen", () => {
       expect(header.getByRole("link", { name: "Open next" })).toHaveAttribute("href", "/flows/f/documents/c");
       expect(header.getByRole("button", { name: "Download invoice-1043.csv" })).toBeInTheDocument();
       expect(replace).not.toHaveBeenCalled();
+      // History refreshes, in the Activity page's words: a file was made (not "Sent"), and by whom.
+      fireEvent.click(screen.getByRole("button", { name: "History" }));
+      expect(await screen.findByText(/^File made, Alex Example, /)).toBeInTheDocument();
     });
 
     it("a send that went to a destination leaves the screen even on a download-only flow", async () => {
