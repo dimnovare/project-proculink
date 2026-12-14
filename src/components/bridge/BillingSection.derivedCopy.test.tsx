@@ -238,7 +238,8 @@ describe("a Stripe portal is offered only to a workspace that has one", () => {
 
   it("ANTI-VACUITY: the same Enterprise workspace WITH a Stripe customer keeps all of it", async () => {
     // Without this, hiding the card unconditionally — or breaking the render — would pass above.
-    await renderBilling(enterprise({ stripeCustomerId: "cus_live", stripeSubscriptionId: "sub_live" }));
+    // No subscription: an Enterprise org billed through Stripe is invoiced, and keeps its portal.
+    await renderBilling(enterprise({ stripeCustomerId: "cus_live", stripeSubscriptionId: null }));
 
     expect(screen.getByText("Payment and invoices")).toBeTruthy();
     expect(screen.getAllByRole("button", { name: /Manage in Stripe/ }).length).toBeGreaterThan(0);
@@ -261,6 +262,29 @@ describe("a Stripe portal is offered only to a workspace that has one", () => {
     expect(screen.queryByText("Your card, billing email and invoices are kept in Stripe.")).toBeNull();
     expect(within(screen.getByRole("region", { name: "Payment and invoices" })).getByText(/isn't linked to a self-serve Stripe account/i)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Contact support" })).toBeTruthy();
+  });
+
+  it("a trial that opened checkout and never paid has a Stripe customer but nothing to manage", async () => {
+    await renderBilling(billing({ stripeCustomerId: "cus_live", stripeSubscriptionId: null }));
+
+    expect(screen.queryByRole("button", { name: /Manage in Stripe/ })).toBeNull();
+    expect(pageText()).not.toMatch(/If you cancel in Stripe/i);
+  });
+
+  it("a cancelled subscription keeps its invoices in Stripe, without the cancel warning", async () => {
+    await renderBilling(billing({ accountStatus: "read_only", canProcessOrders: false, stripeCustomerId: "cus_live", stripeSubscriptionId: null }));
+
+    expect(screen.getAllByRole("button", { name: /Manage in Stripe/ }).length).toBeGreaterThan(0);
+    expect(pageText()).not.toMatch(/If you cancel in Stripe/i);
+  });
+
+  it("ANTI-VACUITY: a paid plan with a subscription keeps its portal", async () => {
+    await renderBilling(
+      billing({ plan: "growth", accountStatus: "active", isOrderLimitReached: false, orderLimit: 150, supplierLimit: 5, stripeCustomerId: "cus_live", stripeSubscriptionId: "sub_live" }),
+    );
+
+    expect(screen.getAllByRole("button", { name: /Manage in Stripe/ }).length).toBeGreaterThan(0);
+    expect(pageText()).toMatch(/If you cancel in Stripe/i);
   });
 });
 

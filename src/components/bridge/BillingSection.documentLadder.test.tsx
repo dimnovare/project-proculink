@@ -126,7 +126,7 @@ describe("BillingSection on the document ladder", () => {
   it("a Starter workspace with Stripe: one upgrade button, the next plan's, filled; a paid upgrade asks first; the period reaches checkout", async () => {
     const next = PLAN_BY_ID[PLAN_BY_ID.starter.next!];
     const filledNames = () => [...document.querySelectorAll("button.bg-navy, button.bg-brand-green-btn, button.bg-brand-blue")].map((b) => b.textContent);
-    const view = await renderWith(billing({ plan: "starter", accountStatus: "active", orderLimit: PLAN_BY_ID.starter.orderLimit!, stripeCustomerId: "cus_example" }));
+    const view = await renderWith(billing({ plan: "starter", accountStatus: "active", orderLimit: PLAN_BY_ID.starter.orderLimit!, stripeCustomerId: "cus_example", stripeSubscriptionId: "sub_example" }));
     const change = view.getByRole("region", { name: "Change plan" });
     expect(within(change).getByText("Your plan")).toBeTruthy();
     // The comparison shows every plan, but only the next one up is on sale, as before.
