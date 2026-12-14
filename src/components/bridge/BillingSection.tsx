@@ -132,10 +132,12 @@ function isProcessingPaused(status: BillingStatus): boolean {
  * Whether "Manage in Stripe" is offered to THIS workspace. The portal needs a Stripe customer,
  * but opening checkout now creates one, so a trial that opened checkout and never paid has a
  * customer too. The fact these controls depend on is a subscription (cleared by the server when
- * one ends), plus an Enterprise org billed through Stripe, which is invoiced without one.
+ * one ends), an ended one (`read_only` is only ever set when a subscription stops, and its
+ * invoices stay in Stripe), or an Enterprise org billed through Stripe, invoiced without one.
  */
 function hasStripePortal(status: BillingStatus): boolean {
-  return status.stripeCustomerId != null && (status.stripeSubscriptionId != null || status.plan === "enterprise");
+  return status.stripeCustomerId != null
+    && (status.stripeSubscriptionId != null || status.accountStatus === "read_only" || status.plan === "enterprise");
 }
 
 /**
@@ -695,7 +697,7 @@ export function BillingSection() {
       {/* Cancelling happens in the Stripe portal, and Stripe cannot tell a customer what it does to
           their ProcuLink workspace, so the warning is at the point of action as well as on /pricing.
           It names the channels and avoids the internal status name. */}
-      {portal && (
+      {portal && status.accountStatus !== "read_only" && (
         <section aria-labelledby="b-cancel" className="flex flex-wrap gap-x-12 gap-y-2 border-t border-border pt-5">
           <h2 id="b-cancel" className="m-0 flex-[0_1_200px] text-[16px] font-semibold leading-[1.3]">If you cancel</h2>
           <div className="flex min-w-0 max-w-[800px] flex-[1_1_420px] flex-col gap-1.5 text-[13.5px] text-ink-muted">

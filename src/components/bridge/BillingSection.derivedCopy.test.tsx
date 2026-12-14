@@ -271,6 +271,13 @@ describe("a Stripe portal is offered only to a workspace that has one", () => {
     expect(pageText()).not.toMatch(/If you cancel in Stripe/i);
   });
 
+  it("a cancelled subscription keeps its invoices in Stripe, without the cancel warning", async () => {
+    await renderBilling(billing({ accountStatus: "read_only", canProcessOrders: false, stripeCustomerId: "cus_live", stripeSubscriptionId: null }));
+
+    expect(screen.getAllByRole("button", { name: /Manage in Stripe/ }).length).toBeGreaterThan(0);
+    expect(pageText()).not.toMatch(/If you cancel in Stripe/i);
+  });
+
   it("ANTI-VACUITY: a paid plan with a subscription keeps its portal", async () => {
     await renderBilling(
       billing({ plan: "growth", accountStatus: "active", isOrderLimitReached: false, orderLimit: 150, supplierLimit: 5, stripeCustomerId: "cus_live", stripeSubscriptionId: "sub_live" }),
