@@ -937,7 +937,7 @@
       "3": {
         "title": "Prüfung vor der Zustellung",
         "lead": "Jedes Dokument wird geprüft, bevor es hinausgeht.",
-        "body": "Eingebaute Prüfungen laufen in jedem Tarif und lassen sich nicht abschalten: Wir markieren einen Wert, der fehlt, das falsche Format hat oder schwer lesbar ist, und wir halten ein Dokument zurück, das wir schon gesehen haben, statt es zweimal zu senden."
+        "body": "Eingebaute Prüfungen laufen in jedem Tarif und lassen sich nicht abschalten: Wir markieren einen Wert, der fehlt, das falsche Format hat oder schwer lesbar ist, und wir halten ein Dokument zurück, das im selben Ablauf schon eingegangen ist, damit es nicht versehentlich zweimal gesendet wird."
       },
       "4": {
         "title": "Zugriffskontrolle",

@@ -937,7 +937,7 @@
       "3": {
         "title": "Vérification avant l’envoi",
         "lead": "Chaque document est vérifié avant de partir.",
-        "body": "Des contrôles intégrés s’exécutent sur chaque offre et ne peuvent pas être désactivés : nous signalons une valeur manquante, mal formée ou difficile à lire, et nous retenons un document déjà vu au lieu de l’envoyer deux fois."
+        "body": "Des contrôles intégrés s’exécutent sur chaque offre et ne peuvent pas être désactivés : nous signalons une valeur manquante, mal formée ou difficile à lire, et nous retenons un document déjà reçu dans le même flux, pour qu’il ne soit pas envoyé deux fois par erreur."
       },
       "4": {
         "title": "Contrôle d’accès",

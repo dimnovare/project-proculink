@@ -937,7 +937,7 @@
       "3": {
         "title": "Sprawdzanie przed wysyłką",
         "lead": "Każdy dokument jest sprawdzany, zanim wyjdzie.",
-        "body": "Wbudowane kontrole działają w każdym planie i nie da się ich wyłączyć: oznaczamy wartość, której brakuje, ma zły format lub jest trudna do odczytania, i wstrzymujemy dokument, który już widzieliśmy, zamiast wysyłać go dwa razy."
+        "body": "Wbudowane kontrole działają w każdym planie i nie da się ich wyłączyć: oznaczamy wartość, której brakuje, ma zły format lub jest trudna do odczytania, i wstrzymujemy dokument, który już trafił do tego samego obiegu, żeby nie został przez pomyłkę wysłany dwa razy."
       },
       "4": {
         "title": "Kontrola dostępu",

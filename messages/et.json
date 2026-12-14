@@ -937,7 +937,7 @@
       "3": {
         "title": "Kontroll enne saatmist",
         "lead": "Iga dokumenti kontrollitakse enne, kui see välja läheb.",
-        "body": "Sisseehitatud kontrollid töötavad igas paketis ja neid ei saa välja lülitada: märgime väärtuse, mis puudub, on vales vormis või raskesti loetav, ja peame kinni dokumendi, mida oleme juba näinud, selle asemel et seda kaks korda saata."
+        "body": "Sisseehitatud kontrollid töötavad igas paketis ja neid ei saa välja lülitada: märgime väärtuse, mis puudub, on vales vormis või raskesti loetav, ja peame kinni dokumendi, mis on samasse töövoogu juba saabunud, et seda kogemata kaks korda ei saadetaks."
       },
       "4": {
         "title": "Juurdepääsu kontroll",
