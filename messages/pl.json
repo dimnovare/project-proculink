@@ -64,7 +64,7 @@
       "Na początek nie potrzebujesz żadnej integracji",
       "Nadawcy dokumentów nie muszą niczego zmieniać",
       "Wypróbuj na dokumencie testowym lub zanonimizowanym",
-      "Wszystko, co budzi wątpliwości, czeka na Ciebie"
+      "Wszystko, co budzi wątpliwości, oznaczamy, a Ty decydujesz, co czeka na sprawdzenie"
     ],
     "formatsTitle": "Zacznij od dokumentów, które już otrzymujesz.",
     "formatsLead": "Nie musisz znać formatów technicznych ani konfigurować integracji. Jeśli dokument przychodzi jako PDF, arkusz kalkulacyjny, skan lub załącznik do e-maila, po prostu od niego zacznij.",
@@ -112,7 +112,7 @@
     "decideTitle": "Ty decydujesz, co czeka na sprawdzenie.",
     "decideLead": "Brakujące lub nieczytelne dane są oznaczane, a dokument z oznaczoną wartością czeka na Ciebie – z oryginałem obok odczytanych danych. Pozostałe dokumenty przechodzą od razu, chyba że ustawisz obieg tak, aby każdy dokument czekał na sprawdzenie.",
     "decideItems": [
-      "Dokument, który już do nas trafił, zawsze czeka, więc nic nie zostanie wysłane dwa razy.",
+      "Dokument, który już trafił do tego samego obiegu, czeka na Ciebie, więc nie zostanie przez pomyłkę wysłany dwa razy.",
       "Możesz pobierać wynik i wysyłać go samodzielnie – tak długo, jak chcesz.",
       "Każdy odczyt, każda zmiana i każda wysyłka są zapisywane przy dokumencie."
     ],
@@ -400,7 +400,7 @@
       "2": {
         "title": "Sprawdzasz go",
         "lead": "Oryginał pozostaje na ekranie obok odczytanych danych. Popraw błędną wartość albo zaznacz ją ramką na stronie, abyśmy następnym razem znaleźli ją w tym samym miejscu.",
-        "detail": "Oznaczamy wartość, której brakuje, ma zły format lub jest trudna do odczytania, a dokument, który już widzieliśmy, wstrzymujemy, zamiast wysyłać go dwa razy."
+        "detail": "Oznaczamy wartość, której brakuje, ma zły format lub jest trudna do odczytania, a dokument, który już trafił do tego samego obiegu, wstrzymujemy, żeby nie został przez pomyłkę wysłany dwa razy."
       },
       "3": {
         "title": "Wysyłamy go",
@@ -428,7 +428,7 @@
         "Nowy obieg wstrzymuje dokument dla Ciebie tylko wtedy, gdy oznaczyliśmy jedną z jego wartości. Pozostałe przechodzą od razu.",
         "Obieg pokazuje, ile dokumentów z rzędu wyszło bez poprawek.",
         "Możesz ustawić obieg tak, aby sprawdzać każdy dokument albo żaden, i zmienić to w dowolnym momencie.",
-        "Dokument z numerem, który już otrzymaliśmy, zawsze czeka na Ciebie, więc nic nie zostanie wysłane dwa razy.",
+        "Dokument z numerem, który już otrzymaliśmy w tym samym obiegu, zawsze czeka na Ciebie, więc nie zostanie przez pomyłkę wysłany dwa razy.",
         "Dokument z adresu e-mail, którego jeszcze nie potwierdziliśmy, też na Ciebie czeka. Wyślij jeden dokument z tego adresu, a kolejne będą wychodzić same, o ile możemy potwierdzić, że każdy naprawdę z niego pochodzi."
       ]
     },
@@ -524,7 +524,7 @@
         "Odczytuje faktury PDF, skany i zdjęcia z telefonu oraz pliki Excel lub CSV",
         "Odczytuje numer faktury, datę, dostawcę, numer VAT, IBAN, kwoty łączne i pozycje",
         "Oznacza wartość, której brakuje, ma zły format lub jest trudna do odczytania",
-        "Wstrzymuje fakturę, którą już widział, więc nic nie wychodzi dwa razy",
+        "Wstrzymuje fakturę, która już trafiła do tego samego obiegu, więc nie wyjdzie przez pomyłkę dwa razy",
         "Zapamiętuje, gdzie każdy dostawca umieszcza wartość, więc następna faktura wymaga mniej sprawdzania",
         "Dzieli plik z kilkoma fakturami na osobne dokumenty",
         "Używa Twoich nazw kolumn w tworzonym pliku",
@@ -587,7 +587,7 @@
         "Zamienia kody towarów na podstawie listy importowanej z pliku CSV lub Excel",
         "Tworzy CSV, Excel, JSON lub XML z nazwami kolumn, których oczekuje Twój system, albo cXML, UBL Order, EDIFACT ORDERS lub X12 850",
         "Proponuje plik na podstawie dokumentacji importu Twojego systemu lub pliku przykładowego",
-        "Wstrzymuje numer zamówienia, który już widział, więc zamówienie nie zostanie wysłane dwa razy",
+        "Wstrzymuje numer zamówienia, który już trafił do tego samego obiegu, więc zamówienie nie zostanie przez pomyłkę wysłane dwa razy",
         "Pobiera zamówienia co pięć minut ze skrzynki pocztowej, serwera SFTP, FTP lub FTPS albo zasobnika S3"
       ],
       "limits": {
