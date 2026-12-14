@@ -33,7 +33,9 @@ import { COPY, documentRefusalMessage, rateLimited, refusalToken } from "@/lib/d
 import { LIMIT_CODES } from "@/lib/limitRefusal";
 import { isPlanGateError } from "@/lib/planGate";
 import { DOCUMENT_STATUSES, documentStatus } from "@/lib/documentStatusManifest";
-import type { DocumentDetail, DocumentPage, Flow, KsefSummary, SourceLocation, TeachRequest } from "@/lib/api/documents";
+import type { ActivityEvent, DocumentDetail, DocumentPage, Flow, HistoryEntry, KsefSummary, SourceLocation, TeachRequest } from "@/lib/api/documents";
+import { useOrganization } from "@clerk/nextjs";
+import { activityView, activityWho, memberNames, plainSentence } from "@/lib/activityRows";
 import { useConfirm } from "@/components/ui/confirm";
 import { DocumentOutputsPanel } from "./DocumentOutputsPanel";
 import { StatusNotice } from "@/components/bridge/layout/StatusNotice";
@@ -68,11 +70,17 @@ const TYPES: Record<string, string> = {
   json: "application/json",
 };
 
-/** `document.value_edited` becomes "Value edited". The payload is never shown. */
-const actionWords = (action: string) => {
-  const words = action.replace(/^document\./, "").replaceAll("_", " ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
-};
+/** The entries in the Activity page's words: what (its tag), who, when. Mounted only while History is open. */
+function HistoryRows({ entries, documentId, source }: { entries: HistoryEntry[]; documentId: string; source: string | null }) {
+  const { memberships } = useOrganization({ memberships: { pageSize: 100 } });
+  const members = memberNames(memberships?.data);
+  return entries.map((h, i) => {
+    const e: ActivityEvent = { id: String(i), ts: h.at, action: h.action, documentId, flowId: null, documentName: null, flowName: null, source, actorId: h.userId, startedAt: null, poNumber: null, payload: h.payload };
+    const who = activityWho(e, members);
+    const v = activityView(e, { who, destinationName: () => null });
+    return <li key={i}>{v.tag.label === "Other" ? plainSentence(v.sentence) : v.tag.label}, {who}, {formatDateTime(h.at)}</li>;
+  });
+}
 
 const SOURCES = new Map([
   ["upload", "upload"], ["email", "email"], ["api", "the API"], ["assistant", "an AI assistant"], ["imap", "mailbox"], ["outlook", "mailbox"],
@@ -80,7 +88,7 @@ const SOURCES = new Map([
 ]);
 
 /** A toggle "History"; open, the entries, the first one the flow version the document was read with when known. */
-function History({ documentId, version }: { documentId: string; version: number | null | undefined }) {
+function History({ documentId, version, source }: { documentId: string; version: number | null | undefined; source: string | null }) {
   const enabled = useTenantQueriesEnabled();
   const [open, setOpen] = useState(false);
   const history = useQuery({ queryKey: ["document-history", documentId], queryFn: () => getDocumentHistory(documentId), enabled });
@@ -95,9 +103,7 @@ function History({ documentId, version }: { documentId: string; version: number 
         {history.isError ? <p className="m-0 text-ink-muted">{documentRefusalMessage(history.error)}</p> : (
           <ul className="m-0 grid list-none gap-1 p-0 text-ink-muted">
             {typeof version === "number" && <li>Processed with version {version}</li>}
-            {!history.data ? <li className="flex items-center gap-2"><LogoLoader />Loading…</li> :history.data.length === 0 ? <li>No changes yet.</li> : history.data.map((h, i) => (
-              <li key={i}>{actionWords(h.action)}, {formatDateTime(h.at)}</li>
-            ))}
+            {!history.data ? <li className="flex items-center gap-2"><LogoLoader />Loading…</li> :history.data.length === 0 ? <li>No changes yet.</li> : open && <HistoryRows entries={history.data} documentId={documentId} source={source} />}
           </ul>
         )}
       </div>
@@ -437,7 +443,7 @@ function Review({ flowId, documentId }: { flowId: string; documentId: string }) 
   const editable = !!status?.editable;
   const marks = useMemo(() => (doc.data ? reviewMarks(doc.data, editable) : null), [doc.data, editable]);
   const spots = useMemo(() => (doc.data ? spotsOf(doc.data.read) : undefined), [doc.data]);
-  const history = <History documentId={documentId} version={summary?.flowVersion} />;
+  const history = <History documentId={documentId} version={summary?.flowVersion} source={summary?.source ?? null} />;
 
   const queue = useQuery({ ...reviewQueueQuery, enabled, staleTime: 60_000, refetchOnWindowFocus: true });
   const position = positionText(queuePosition(queue.data, documentId));
@@ -469,7 +475,7 @@ function Review({ flowId, documentId }: { flowId: string; documentId: string }) 
         // From the answer first, so the screen turns to File ready even when a refetch fails.
         qc.setQueryData(["deliveries", documentId], went);
         qc.setQueryData<DocumentDetail>(["document", documentId], (d) => d && { ...d, summary: { ...d.summary, status: "sent", statusReason: null } });
-        await Promise.all([["document", documentId], ["deliveries", documentId], ["documents"]].map((queryKey) => qc.invalidateQueries({ queryKey })));
+        await Promise.all([["document", documentId], ["deliveries", documentId], ["document-history", documentId], ["documents"]].map((queryKey) => qc.invalidateQueries({ queryKey })));
         return;
       }
       setLeaving(true);

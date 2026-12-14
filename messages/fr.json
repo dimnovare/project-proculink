@@ -238,6 +238,7 @@
     "lead": "Chaque offre comprend tous les canaux d’entrée, tous les types de fichiers et tous les contrôles. Les offres ne diffèrent que par le nombre de documents traités et de flux configurés.",
     "flowSentence": "Un flux correspond à un type de document que vous recevez, configuré une seule fois : ce qu’il faut lire, quel fichier produire et où l’envoyer. La plupart des équipes en utilisent un par type de document.",
     "unit": "Un document correspond à un fichier de {pages} pages au maximum. Un fichier plus long compte pour un document par tranche de {pages} pages, et nous lisons jusqu’à {max} pages par fichier.",
+    "trialName": "Essai",
     "trialPrice": "Gratuit pendant {days} jours",
     "trialLimits": "{docs} documents, {flows} flux, sans carte bancaire.",
     "trialEnds": "À la fin de l’essai, votre espace de travail passe en lecture seule jusqu’à ce que vous choisissiez une offre.",
@@ -334,10 +335,12 @@
     "loading": "Chargement…",
     "yourWorkspace": "Votre espace de travail",
     "needsYouOne": "{count} vous attend",
-    "needsYouMany": "{count} vous attendent"
+    "needsYouMany": "{count} vous attendent",
+    "screensEnglish": "Les menus sont traduits. Les écrans sont pour l’instant en anglais."
   },
   "legal": {
-    "englishOnly": "Cette page n’est disponible qu’en anglais. La version anglaise fait foi."
+    "englishOnly": "Cette page n’est disponible qu’en anglais. La version anglaise fait foi.",
+    "helpEnglishOnly": "Les articles d’aide sont pour l’instant en anglais."
   },
   "howItWorks": {
     "intake": {
