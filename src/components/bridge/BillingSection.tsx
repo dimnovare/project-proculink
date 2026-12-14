@@ -129,6 +129,16 @@ function isProcessingPaused(status: BillingStatus): boolean {
 }
 
 /**
+ * Whether "Manage in Stripe" is offered to THIS workspace. The portal needs a Stripe customer,
+ * but opening checkout now creates one, so a trial that opened checkout and never paid has a
+ * customer too. The fact these controls depend on is a subscription (cleared by the server when
+ * one ends), plus an Enterprise org billed through Stripe, which is invoiced without one.
+ */
+function hasStripePortal(status: BillingStatus): boolean {
+  return status.stripeCustomerId != null && (status.stripeSubscriptionId != null || status.plan === "enterprise");
+}
+
+/**
  * A trial whose document count is spent while its window is still open. The server says
  * `trial_expired` for it too, but only NEW documents are refused, so "Your trial has ended"
  * would sit beside "27 days left". Keyed on the server's `canSendDocuments` (false once the
@@ -205,10 +215,10 @@ function ProcessingPausedBanner({
   const { headline, resume } = pausedCauseCopy(status.accountStatus);
   // Which route back exists for THIS workspace — a control is only offered where it
   // can do something. Enterprise is a manual agreement with no self-serve portal;
-  // Pilot has no Stripe customer at all, so "Manage in Stripe" would open nothing
-  // (its route is the upgrade block further down this page).
+  // Pilot has no subscription to manage (its route is the upgrade block further down
+  // this page); a paid plan without one is billed by us.
   const route =
-    status.plan === "enterprise" ? "support" : status.plan === "pilot" ? "upgrade" : "stripe";
+    status.plan === "enterprise" ? "support" : status.plan === "pilot" ? "upgrade" : hasStripePortal(status) ? "stripe" : "support";
   const resumeLine =
     route === "support"
       ? "Contact support to restore processing on your agreement."
@@ -503,18 +513,9 @@ export function BillingSection() {
   const main         = isTrial || status.canProcessOrders ? offered : null;
   const months       = upgrades.length ? monthsFree((upgrades.find((r) => r.plan.id === offered) ?? upgrades[0]).plan) : null;
   const top          = rows.at(-1)?.plan.orderLimit;
-  /**
-   * Whether the Stripe Billing Portal exists for THIS workspace.
-   *
-   * "Manage in Stripe" opens `POST /api/billing/portal`, which needs a Stripe customer. These
-   * controls used to be gated on a plan name, so an Enterprise workspace on a manual agreement
-   * was offered a card manager and a Stripe cancellation disclosure beside the sentence saying
-   * its plan was a manual agreement, and found out which was true by pressing the button and
-   * reading "No billing customer on file." `stripeCustomerId` is the fact these controls depend
-   * on, so it is the fact they are gated on: an Enterprise org that IS billed through Stripe
-   * keeps its portal, and a paid plan that has no customer record is not sent to one.
-   */
-  const hasStripePortal = status.stripeCustomerId != null;
+  // Not a plan name: an Enterprise org on a manual agreement has no portal, and a trial that
+  // only opened checkout has a customer but nothing to manage. See hasStripePortal above.
+  const portal = hasStripePortal(status);
 
   // One request per press: the mutation's pending state reaches the button a render later.
   const send = (plan: BillingPlan) => {
@@ -532,7 +533,7 @@ export function BillingSection() {
   const confirmPrice = confirmPlan ? priceWords(confirmPlan, checkoutInterval) : null;
   // Main's conditions: a trial always, a paid plan when it has a next plan to buy.
   const showPeriod = isTrial || (isPaid && offered != null);
-  const showPay = hasStripePortal || isEnterprise || isPaid;
+  const showPay = portal || isEnterprise || isPaid;
 
   return (
     <div className="flex flex-col gap-5 text-[14px] text-ink">
@@ -662,13 +663,13 @@ export function BillingSection() {
 
         {showPay && (
           <aside className="flex min-w-0 max-w-[420px] flex-[1_1_320px] flex-col gap-4">
-            <SettingsPanel id="b-pay" title="Payment and invoices" sub={hasStripePortal ? "Your card, billing email and invoices are kept in Stripe." : undefined}>
+            <SettingsPanel id="b-pay" title="Payment and invoices" sub={portal ? "Your card, billing email and invoices are kept in Stripe." : undefined}>
               {isEnterprise && (
                 <p className="m-0 text-[14px] text-ink-muted">
                   Your plan is a manual agreement. <a href="mailto:sales@proculink.eu" className="font-semibold">Contact support</a> to change it.
                 </p>
               )}
-              {hasStripePortal ? (
+              {portal ? (
                 <>
                   <Button variant="secondary" className="self-start" onClick={openPortal} disabled={portalMutation.isPending}>
                     {portalMutation.isPending ? "Opening..." : "Manage in Stripe"}
@@ -678,7 +679,7 @@ export function BillingSection() {
                   )}
                 </>
               ) : isPaid && !isEnterprise && (
-                // A paid plan with no Stripe customer has no portal, so it is told where to go instead.
+                // A paid plan with no subscription has no portal, so it is told where to go instead.
                 <p className="m-0 text-[14px] text-ink-muted">
                   Billing for this workspace isn&apos;t linked to a self-serve Stripe account, so card and
                   invoice details are handled by us.{" "}
@@ -694,7 +695,7 @@ export function BillingSection() {
       {/* Cancelling happens in the Stripe portal, and Stripe cannot tell a customer what it does to
           their ProcuLink workspace, so the warning is at the point of action as well as on /pricing.
           It names the channels and avoids the internal status name. */}
-      {hasStripePortal && (
+      {portal && (
         <section aria-labelledby="b-cancel" className="flex flex-wrap gap-x-12 gap-y-2 border-t border-border pt-5">
           <h2 id="b-cancel" className="m-0 flex-[0_1_200px] text-[16px] font-semibold leading-[1.3]">If you cancel</h2>
           <div className="flex min-w-0 max-w-[800px] flex-[1_1_420px] flex-col gap-1.5 text-[13.5px] text-ink-muted">
