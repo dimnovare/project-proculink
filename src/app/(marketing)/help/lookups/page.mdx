@@ -30,6 +30,23 @@ Each swap says what to do with a value it cannot find:
 
 Either way the file is still made. When you preview a file, the values that were not found are listed under it, so you can add them.
 
+## An example
+
+A lookup named “Supplier item codes” has two rows:
+
+| From | To |
+|---|---|
+| `AB-100` | `7731-0042` |
+| `AB-200` | `7731-0050` |
+
+A file swaps the item code through it and keeps a value it cannot find. Three lines of a document come out like this:
+
+| On the document | In the file | Why |
+|---|---|---|
+| `AB-100` | `7731-0042` | Found. |
+| `ab-200` | `7731-0050` | Found. Capital letters are ignored. |
+| `AB-1000` | `AB-1000` | Not found. The whole value must match, so `AB-100` is not a match. The original value is kept, and `AB-1000` is listed under the preview so you can add it. |
+
 ## Fill a lookup
 
 - Select **Import a table** on **Lookups** and choose a CSV or Excel (.xlsx) file. Column 1 is **From**, column 2 is **To**, and the first row is read as headings. It is saved at once as a new lookup named after the file, and **Undo** takes it back. See [Import a lookup](/help/guides/import-a-lookup).
