@@ -95,7 +95,7 @@ export default function RootPage() {
                   "No integration needed to start",
                   "The people who send you documents change nothing",
                   "Try it with a test or anonymised document",
-                  "Anything we're unsure of waits for you",
+                  "Anything we're unsure of is marked, and you choose what waits",
                 ])}
               />
             </div>
@@ -156,7 +156,7 @@ export default function RootPage() {
               </p>
               <Ticks
                 items={list("decideItems", [
-                  "A document we have already seen always waits, so nothing goes out twice.",
+                  "A document we have already received in the same flow waits for you, so it is not sent twice by mistake.",
                   "Download the result and send it yourself, for as long as you like.",
                   "Every read, edit and delivery is recorded on the document.",
                 ])}

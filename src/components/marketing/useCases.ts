@@ -51,7 +51,7 @@ export const INVOICE_USE_CASE: UseCase = {
     "Reads PDF invoices, scans and phone photos, and Excel or CSV files",
     "Reads the invoice number, date, supplier, VAT number, IBAN, totals and the lines",
     "Marks a value that is missing, in the wrong shape or hard to read",
-    "Holds an invoice it has already seen, so nothing goes out twice",
+    "Holds an invoice it has already received in the same flow, so it is not sent twice by mistake",
     "Remembers where each supplier puts a value, so the next invoice needs less checking",
     "Splits a file that holds several invoices into one document each",
     "Uses your column names in the file it makes",
@@ -116,7 +116,7 @@ export const PURCHASE_ORDER_USE_CASE: UseCase = {
     "Swaps item codes using a list you import from a CSV or Excel file",
     "Makes CSV, Excel, JSON or XML with the column names your system expects, or cXML, UBL Order, EDIFACT ORDERS or X12 850",
     "Proposes the file from your system's import documentation or a sample file",
-    "Holds an order number it has already seen, so an order is not sent twice",
+    "Holds an order number it has already received in the same flow, so an order is not sent twice by mistake",
     "Picks orders up from a mailbox, an SFTP, FTP or FTPS server or an S3 bucket every five minutes",
   ],
   limits: [

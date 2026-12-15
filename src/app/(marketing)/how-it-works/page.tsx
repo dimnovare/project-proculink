@@ -154,7 +154,7 @@ const STEPS: { title: string; node: string; lead: string; detail: string; onRequ
     node: "border-amber",
     lead: "The original stays on screen beside what we read. Fix a value that is wrong, or draw a box around it on the page so we find it in the same place next time.",
     detail:
-      "We flag a value that is missing, in the wrong shape or hard to read, and we hold a document we have already seen instead of sending it twice.",
+      "We flag a value that is missing, in the wrong shape or hard to read, and we hold a document we have already received in the same flow, so it is not sent twice by mistake.",
     picture: <ReviewPicture teach />,
   },
   {
@@ -269,7 +269,7 @@ export default function HowItWorksPage() {
                 "A new flow holds a document for you only when we have marked one of its values; the rest go straight through.",
                 "The flow tells you how many documents in a row went out without a correction.",
                 "You can set a flow to check every document, or nothing at all, and change it at any time.",
-                "A document with a number we have already received always waits for you, so nothing is sent twice.",
+                "A document with a number we have already received in the same flow always waits for you, so it is not sent twice by mistake.",
                 "A document from an email address we haven't confirmed waits for you too. Send one from an address once, and later documents from it go by themselves, as long as we can confirm each one really came from it.",
               ])}
             />
