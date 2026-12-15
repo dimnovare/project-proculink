@@ -2,10 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useCopy } from "@/i18n/useCopy";
 import { useCookieConsent } from "@/lib/cookie-consent";
+
+const privacyLink = { color: "#1E6D29", textDecoration: "underline" } as const;
 
 export function CookieConsentBanner() {
   const [consent, setConsent] = useCookieConsent();
+  // Every visitor's first sight of the site, and consent must be informed: in their language.
+  const { c, rich } = useCopy("cookies");
 
   // Render nothing until after hydration. The banner used to be SSR-rendered
   // (initial consent state is "unknown" on the server), which caused two real
@@ -62,7 +67,7 @@ export function CookieConsentBanner() {
       // component has (consent stays "unknown" and it reappears on next paint).
       // See src/test/dialogRegistry.ts — this is registered as kind "non-modal".
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label={c("label", "Cookie consent")}
       data-plk-nonmodal="banner"
       // Compact on mobile (tighter padding, smaller gap) so the banner stays
       // ~110px tall and doesn't cover sticky action bars; roomier on sm+. On a short phone (iPhone SE) tighter still,
@@ -87,8 +92,14 @@ export function CookieConsentBanner() {
       <p
         className="m-0 flex-1 basis-full text-[13.5px] leading-snug text-[#3D4A5C] sm:hidden [@media(max-height:640px)]:text-[12.5px] [@media(max-height:640px)]:leading-tight"
       >
-        We use cookies to keep you signed in. May we also use analytics cookies to improve ProcuLink?{" "}
-        <Link href="/privacy" style={{ color: "#1E6D29", textDecoration: "underline" }}>Privacy Policy</Link>
+        {rich(
+          "short",
+          <>
+            We use cookies to keep you signed in. May we also use analytics cookies to improve ProcuLink?{" "}
+            <Link href="/privacy" style={privacyLink}>Privacy Policy</Link>
+          </>,
+          { link: (t) => <Link href="/privacy" style={privacyLink}>{t}</Link> },
+        )}
       </p>
       {/* Full copy on sm+ (desktop variant unchanged). */}
       <p
@@ -101,9 +112,15 @@ export function CookieConsentBanner() {
           flex: "1 1 320px",
         }}
       >
-        ProcuLink uses functional cookies to keep you signed in, and optional analytics
-        cookies to improve the product. We don&apos;t use advertising or cross-site tracking.{" "}
-        <Link href="/privacy" style={{ color: "#1E6D29", textDecoration: "underline" }}>See our Privacy Policy</Link>.
+        {rich(
+          "long",
+          <>
+            ProcuLink uses functional cookies to keep you signed in, and optional analytics
+            cookies to improve the product. We don&apos;t use advertising or cross-site tracking.{" "}
+            <Link href="/privacy" style={privacyLink}>See our Privacy Policy</Link>.
+          </>,
+          { link: (t) => <Link href="/privacy" style={privacyLink}>{t}</Link> },
+        )}
       </p>
       <div className="flex flex-1 gap-2 sm:flex-none">
         <button
@@ -121,7 +138,7 @@ export function CookieConsentBanner() {
             cursor: "pointer",
           }}
         >
-          Reject
+          {c("reject", "Reject")}
         </button>
         <button
           type="button"
@@ -138,7 +155,7 @@ export function CookieConsentBanner() {
             cursor: "pointer",
           }}
         >
-          Accept analytics
+          {c("accept", "Accept analytics")}
         </button>
       </div>
     </div>

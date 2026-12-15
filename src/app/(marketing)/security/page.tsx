@@ -79,7 +79,7 @@ const POSTURE: Array<{ title: string; lead: string; body: React.ReactNode; icon:
   {
     title: "Validation before delivery",
     lead: "Every document is checked before it goes out.",
-    body: `Built-in checks run on every plan and cannot be switched off: we flag a value that is missing, in the wrong shape or hard to read, and we hold a document we have already seen instead of sending it twice.`,
+    body: `Built-in checks run on every plan and cannot be switched off: we flag a value that is missing, in the wrong shape or hard to read, and we hold a document we have already received in the same flow, so it is not sent twice by mistake.`,
     icon: <ListChecks />,
   },
   {

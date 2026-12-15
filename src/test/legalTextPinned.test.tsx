@@ -53,7 +53,9 @@ const PINNED: Record<"/privacy" | "/terms" | "/aup" | "/dpa" | "/subprocessors" 
   // Re-pinned 2026-11-23 (UI review C-04): each card gained a one-sentence plain answer above its
   // unchanged detail, and the residency card's link reads "the subprocessor list", not "/subprocessors".
   // Re-pinned 2026-11-26 (release pass): the training line no longer covers assistants a customer connects.
-  "/security#statements": "4752c15cabf3da75d1280b0b558f7341de72b888a6853d2c58e14df8f2055f94",
+  // Re-pinned 2026-12-15 (founder's standing yes, relayed by the main session): "Validation before delivery" holds a document
+  // "already received in the same flow, so it is not sent twice by mistake" (was "already seen instead of sending it twice").
+  "/security#statements": "f53b7e75f024a347a3d550c50cd150d8906671193124b59d7b316c573a9512ef",
 };
 
 const PAGES = [

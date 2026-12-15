@@ -64,7 +64,7 @@
       "Alustamiseks pole liidestust vaja",
       "Need, kes teile dokumente saadavad, ei pea midagi muutma",
       "Proovige test- või anonüümitud dokumendiga",
-      "Kõik, milles me kindlad ei ole, ootab teie kontrolli"
+      "Märgime ära kõik, milles me kindlad ei ole, ja teie otsustate, mis ootab teie kontrolli"
     ],
     "formatsTitle": "Alustage dokumentidest, mida juba saate.",
     "formatsLead": "Te ei pea tundma tehnilisi vorminguid ega seadistama liidestust. Kui dokument jõuab teieni PDF-i, tabeli, skaneeringu või e-kirja manusena, alustage sellest.",
@@ -112,7 +112,7 @@
     "decideTitle": "Teie otsustate, mis jääb teid ootama.",
     "decideLead": "Kõik puuduv või raskesti loetav märgitakse ning märgitud väärtusega dokument jääb teid ootama, originaal loetu kõrval. Kõik teised dokumendid lähevad otse edasi, kui te just ei seadista töövoogu iga dokumendi juures ootama.",
     "decideItems": [
-      "Juba nähtud dokument jääb alati ootama, nii et midagi ei saadeta kaks korda.",
+      "Samasse töövoogu juba saabunud dokument ootab teid, nii et seda ei saadeta kogemata kaks korda.",
       "Võite tulemuse alla laadida ja ise edasi saata – nii kaua, kui soovite.",
       "Iga lugemine, muudatus ja edastus jääb dokumendi juurde kirja."
     ],
@@ -340,7 +340,8 @@
   },
   "legal": {
     "englishOnly": "See leht on saadaval ainult inglise keeles. Siduv on ingliskeelne versioon.",
-    "helpEnglishOnly": "Abiartiklid on praegu inglise keeles."
+    "helpEnglishOnly": "Abiartiklid on praegu inglise keeles.",
+    "changelogEnglishOnly": "Uuendused on ainult inglise keeles."
   },
   "howItWorks": {
     "intake": {
@@ -400,7 +401,7 @@
       "2": {
         "title": "Teie kontrollite",
         "lead": "Originaal jääb ekraanil loetu kõrvale. Parandage vale väärtus või tõmmake dokumendil selle ümber kast, et leiaksime selle järgmisel korral samast kohast.",
-        "detail": "Märgime väärtuse, mis puudub, on vales kujus või raskesti loetav, ning peame kinni dokumendi, mida oleme juba näinud, selle asemel et seda kaks korda saata."
+        "detail": "Märgime väärtuse, mis puudub, on vales kujus või raskesti loetav, ning peame kinni dokumendi, mis on samasse töövoogu juba saabunud, et seda kogemata kaks korda ei saadetaks."
       },
       "3": {
         "title": "Meie saadame edasi",
@@ -428,7 +429,7 @@
         "Uus töövoog peab dokumendi teie jaoks kinni ainult siis, kui oleme mõne selle väärtuse märkinud. Ülejäänud lähevad otse läbi.",
         "Töövoog näitab, mitu dokumenti järjest on läinud välja ilma parandusteta.",
         "Saate seada töövoo kontrollima iga dokumenti või mitte ühtegi ning seda igal ajal muuta.",
-        "Dokument numbriga, mille oleme juba saanud, ootab alati teid, nii et midagi ei saadeta kaks korda.",
+        "Dokument numbriga, mis on samasse töövoogu juba saabunud, ootab alati teid, nii et seda ei saadeta kogemata kaks korda.",
         "Ka dokument e-posti aadressilt, mida me pole veel kinnitanud, ootab teid. Saatke sellelt aadressilt üks kord dokument teele ja hilisemad dokumendid lähevad sealt ise, kui saame kinnitada, et igaüks tuli tõesti sealt."
       ]
     },
@@ -524,7 +525,7 @@
         "Loeb PDF-arveid, skaneeringuid ja telefonifotosid ning Exceli- või CSV-faile",
         "Loeb arve numbri, kuupäeva, tarnija, KMKR numbri, IBAN-i, kogusummad ja read",
         "Märgib väärtuse, mis puudub, on vales kujus või raskesti loetav",
-        "Peab kinni arve, mida on juba näinud, nii et midagi ei lähe välja kaks korda",
+        "Peab kinni arve, mis on samasse töövoogu juba saabunud, nii et see ei lähe kogemata kaks korda välja",
         "Jätab meelde, kuhu iga tarnija väärtuse paneb, nii et järgmine arve vajab vähem kontrollimist",
         "Jagab mitut arvet sisaldava faili eraldi dokumentideks",
         "Kasutab koostatud failis teie veerunimesid",
@@ -587,7 +588,7 @@
         "Asendab tootekoodid nimekirja abil, mille impordite CSV- või Exceli failist",
         "Koostab CSV, Exceli, JSON-i või XML-i veerunimedega, mida teie süsteem ootab, või cXML-i, UBL Orderi, EDIFACT ORDERSi või X12 850",
         "Pakub faili välja teie süsteemi impordidokumentatsiooni või näidisfaili põhjal",
-        "Peab kinni tellimuse numbri, mida on juba näinud, nii et tellimust ei saadeta kaks korda",
+        "Peab kinni tellimuse numbri, mis on samasse töövoogu juba saabunud, nii et tellimust ei saadeta kogemata kaks korda",
         "Toob tellimusi iga viie minuti järel postkastist, SFTP-, FTP- või FTPS-serverist või S3-ämbrist"
       ],
       "limits": {
@@ -937,7 +938,7 @@
       "3": {
         "title": "Kontroll enne saatmist",
         "lead": "Iga dokumenti kontrollitakse enne, kui see välja läheb.",
-        "body": "Sisseehitatud kontrollid töötavad igas paketis ja neid ei saa välja lülitada: märgime väärtuse, mis puudub, on vales vormis või raskesti loetav, ja peame kinni dokumendi, mida oleme juba näinud, selle asemel et seda kaks korda saata."
+        "body": "Sisseehitatud kontrollid töötavad igas paketis ja neid ei saa välja lülitada: märgime väärtuse, mis puudub, on vales vormis või raskesti loetav, ja peame kinni dokumendi, mis on samasse töövoogu juba saabunud, et seda kogemata kaks korda ei saadetaks."
       },
       "4": {
         "title": "Juurdepääsu kontroll",
@@ -1160,5 +1161,27 @@
     "guideThanksNo": "Aitäh. Öelge toele, millise sammu juures te eksisite, ja me parandame juhendi.",
     "ifThisFails": "Kui see ei õnnestu",
     "youllNeed": "Vaja läheb"
+  },
+  "auth": {
+    "tagline": "Iga dokument sisse. Puhtad andmed välja.",
+    "claims": [
+      "Kasutage dokumente, mida te juba saate",
+      "Märgime ära kõik, milles me kindlad ei ole, ja teie otsustate, mis ootab teie kontrolli",
+      "Hoidke iga dokumendi täielik ajalugu alles"
+    ],
+    "signUpTitle": "Alusta tasuta prooviperioodi",
+    "trialOffer": "{days} päeva tasuta · {docs} dokumenti · {flows} töövoogu · pangakaarti pole vaja",
+    "agree": "Konto luues nõustute <terms>kasutustingimustega</terms> ja <privacy>privaatsuspoliitikaga</privacy>.",
+    "talkFirst": "Soovite enne rääkida? <link>Võta meiega ühendust</link>",
+    "signInTitle": "Tere tulemast tagasi",
+    "signInSub": "Logige sisse oma ProcuLinki tööruumi.",
+    "cantGetIn": "Ei pääse sisse? <link>Võta ühendust kasutajatoega</link>"
+  },
+  "cookies": {
+    "label": "Küpsiste nõusolek",
+    "short": "Kasutame küpsiseid, et hoida teid sisselogituna. Kas võime kasutada ka analüüsiküpsiseid, et ProcuLinki paremaks teha? <link>Privaatsuspoliitika</link>",
+    "long": "ProcuLink kasutab funktsionaalseid küpsiseid, et hoida teid sisselogituna, ja valikulisi analüüsiküpsiseid toote parandamiseks. Me ei kasuta reklaami ega saitideülest jälgimist. <link>Vaadake meie privaatsuspoliitikat</link>.",
+    "reject": "Keeldu",
+    "accept": "Luba analüüs"
   }
 }

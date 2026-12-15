@@ -64,7 +64,7 @@
       "Für den Start ist keine Anbindung nötig",
       "Ihre Absender müssen nichts ändern",
       "Testen Sie mit einem Beispiel- oder anonymisierten Dokument",
-      "Was wir nicht sicher erkennen, wartet auf Ihre Prüfung"
+      "Was wir nicht sicher erkennen, wird markiert – und Sie bestimmen, was auf Ihre Prüfung wartet"
     ],
     "formatsTitle": "Beginnen Sie mit den Dokumenten, die Sie ohnehin erhalten.",
     "formatsLead": "Sie müssen kein technisches Format kennen und keine Anbindung einrichten. Ob PDF, Tabelle, Scan oder E-Mail-Anhang: Beginnen Sie mit dem, was bei Ihnen ankommt.",
@@ -112,7 +112,7 @@
     "decideTitle": "Sie entscheiden, was auf Sie wartet.",
     "decideLead": "Fehlende oder schwer lesbare Werte werden markiert. Ein Dokument mit einem markierten Wert wartet auf Sie, mit dem Original neben den erkannten Daten. Alle anderen Dokumente laufen direkt durch, es sei denn, Sie stellen den Ablauf so ein, dass er bei jedem Dokument wartet.",
     "decideItems": [
-      "Ein Dokument, das wir schon kennen, wartet immer, damit nichts doppelt versendet wird.",
+      "Ein Dokument, das im selben Ablauf schon eingegangen ist, wartet auf Sie, damit es nicht versehentlich zweimal versendet wird.",
       "Laden Sie das Ergebnis herunter und versenden Sie es selbst – solange Sie möchten.",
       "Jedes Auslesen, jede Änderung und jede Zustellung wird am Dokument protokolliert."
     ],
@@ -340,7 +340,8 @@
   },
   "legal": {
     "englishOnly": "Diese Seite ist nur auf Englisch verfügbar. Die englische Fassung ist verbindlich.",
-    "helpEnglishOnly": "Hilfeartikel sind vorerst nur auf Englisch verfügbar."
+    "helpEnglishOnly": "Hilfeartikel sind vorerst nur auf Englisch verfügbar.",
+    "changelogEnglishOnly": "Das Änderungsprotokoll ist nur auf Englisch verfügbar."
   },
   "howItWorks": {
     "intake": {
@@ -400,7 +401,7 @@
       "2": {
         "title": "Sie prüfen es",
         "lead": "Das Original bleibt neben den erkannten Daten sichtbar. Korrigieren Sie einen falschen Wert oder ziehen Sie einen Rahmen um die Stelle im Dokument, damit wir ihn beim nächsten Mal an derselben Stelle finden.",
-        "detail": "Wir markieren einen Wert, der fehlt, das falsche Format hat oder schwer lesbar ist. Ein Dokument, das wir schon kennen, halten wir zurück, statt es zweimal zu senden."
+        "detail": "Wir markieren einen Wert, der fehlt, das falsche Format hat oder schwer lesbar ist. Ein Dokument, das im selben Ablauf schon eingegangen ist, halten wir zurück, damit es nicht versehentlich zweimal gesendet wird."
       },
       "3": {
         "title": "Wir senden es",
@@ -428,7 +429,7 @@
         "Ein neuer Ablauf hält ein Dokument nur dann für Sie zurück, wenn wir einen seiner Werte markiert haben. Alle anderen laufen direkt durch.",
         "Der Ablauf zeigt Ihnen, wie viele Dokumente in Folge ohne Korrektur hinausgegangen sind.",
         "Sie können einen Ablauf so einstellen, dass jedes Dokument oder gar keines geprüft wird, und das jederzeit ändern.",
-        "Ein Dokument mit einer Nummer, die wir schon erhalten haben, wartet immer auf Sie, damit nichts doppelt versendet wird.",
+        "Ein Dokument mit einer Nummer, die im selben Ablauf schon eingegangen ist, wartet immer auf Sie, damit es nicht versehentlich zweimal versendet wird.",
         "Auch ein Dokument von einer E-Mail-Adresse, die wir noch nicht bestätigt haben, wartet auf Sie. Senden Sie eines von dieser Adresse einmal ab, dann gehen spätere Dokumente von ihr von selbst, solange wir bestätigen können, dass jedes wirklich von dort kam."
       ]
     },
@@ -524,7 +525,7 @@
         "Liest PDF-Rechnungen, Scans und Handyfotos sowie Excel- oder CSV-Dateien",
         "Liest Rechnungsnummer, Datum, Lieferant, USt-IdNr., IBAN, Summen und Positionen",
         "Markiert einen Wert, der fehlt, das falsche Format hat oder schwer lesbar ist",
-        "Hält eine Rechnung zurück, die es schon kennt, damit nichts doppelt hinausgeht",
+        "Hält eine Rechnung zurück, die im selben Ablauf schon eingegangen ist, damit sie nicht versehentlich zweimal hinausgeht",
         "Merkt sich, wo jeder Lieferant einen Wert angibt, damit die nächste Rechnung weniger geprüft werden muss",
         "Teilt eine Datei mit mehreren Rechnungen in je ein Dokument auf",
         "Verwendet Ihre Spaltennamen in der erstellten Datei",
@@ -587,7 +588,7 @@
         "Ersetzt Artikelnummern anhand einer Liste, die Sie aus einer CSV- oder Excel-Datei importieren",
         "Erstellt CSV, Excel, JSON oder XML mit den Spaltennamen, die Ihr System erwartet, oder cXML, UBL Order, EDIFACT ORDERS oder X12 850",
         "Schlägt die Datei anhand der Importdokumentation Ihres Systems oder einer Beispieldatei vor",
-        "Hält eine Bestellnummer zurück, die es schon kennt, damit eine Bestellung nicht doppelt gesendet wird",
+        "Hält eine Bestellnummer zurück, die im selben Ablauf schon eingegangen ist, damit eine Bestellung nicht versehentlich zweimal gesendet wird",
         "Holt Bestellungen alle fünf Minuten aus einem Postfach, von einem SFTP-, FTP- oder FTPS-Server oder aus einem S3-Bucket ab"
       ],
       "limits": {
@@ -937,7 +938,7 @@
       "3": {
         "title": "Prüfung vor der Zustellung",
         "lead": "Jedes Dokument wird geprüft, bevor es hinausgeht.",
-        "body": "Eingebaute Prüfungen laufen in jedem Tarif und lassen sich nicht abschalten: Wir markieren einen Wert, der fehlt, das falsche Format hat oder schwer lesbar ist, und wir halten ein Dokument zurück, das wir schon gesehen haben, statt es zweimal zu senden."
+        "body": "Eingebaute Prüfungen laufen in jedem Tarif und lassen sich nicht abschalten: Wir markieren einen Wert, der fehlt, das falsche Format hat oder schwer lesbar ist, und wir halten ein Dokument zurück, das im selben Ablauf schon eingegangen ist, damit es nicht versehentlich zweimal gesendet wird."
       },
       "4": {
         "title": "Zugriffskontrolle",
@@ -1160,5 +1161,27 @@
     "guideThanksNo": "Danke. Sagen Sie dem Support, bei welchem Schritt Sie nicht weiterkamen, dann verbessern wir die Anleitung.",
     "ifThisFails": "Wenn es nicht klappt",
     "youllNeed": "Das brauchen Sie"
+  },
+  "auth": {
+    "tagline": "Jedes Dokument rein. Saubere Daten raus.",
+    "claims": [
+      "Nutzen Sie die Dokumente, die Sie ohnehin bekommen",
+      "Was wir nicht sicher erkennen, wird markiert – und Sie bestimmen, was auf Ihre Prüfung wartet",
+      "Behalten Sie den vollständigen Verlauf jedes Dokuments"
+    ],
+    "signUpTitle": "Kostenlos testen",
+    "trialOffer": "{days} Tage kostenlos · {docs} Dokumente · {flows} Abläufe · keine Kreditkarte",
+    "agree": "Mit der Kontoerstellung stimmen Sie den <terms>AGB</terms> und der <privacy>Datenschutzerklärung</privacy> zu.",
+    "talkFirst": "Lieber erst sprechen? <link>Mit uns sprechen</link>",
+    "signInTitle": "Willkommen zurück",
+    "signInSub": "Melden Sie sich bei Ihrem ProcuLink-Arbeitsbereich an.",
+    "cantGetIn": "Sie kommen nicht hinein? <link>Support kontaktieren</link>"
+  },
+  "cookies": {
+    "label": "Cookie-Einwilligung",
+    "short": "Wir verwenden Cookies, damit Sie angemeldet bleiben. Dürfen wir auch Analyse-Cookies verwenden, um ProcuLink zu verbessern? <link>Datenschutzerklärung</link>",
+    "long": "ProcuLink verwendet funktionale Cookies, damit Sie angemeldet bleiben, und optionale Analyse-Cookies, um das Produkt zu verbessern. Wir nutzen keine Werbung und kein seitenübergreifendes Tracking. <link>Zur Datenschutzerklärung</link>.",
+    "reject": "Ablehnen",
+    "accept": "Analyse erlauben"
   }
 }

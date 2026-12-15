@@ -18,4 +18,8 @@ it("a help page read in another language says help is English for now, and marks
   path.current = "/helpful"; // not under /help
   page();
   expect(screen.queryByRole("note")).toBeNull();
+  cleanup();
+  path.current = "/changelog"; // English, and not called binding
+  page();
+  expect(screen.getByRole("note")).toHaveTextContent(de.legal.changelogEnglishOnly);
 });
