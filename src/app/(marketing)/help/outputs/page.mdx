@@ -31,6 +31,29 @@ Each row of a file has a column name and a source. The source is one of three th
 
 If the flow has a table, you can pick it, and its columns become the columns or rows of the file.
 
+## An example
+
+An invoice is read with the number `INV-2041`, the date 3 December 2026 and a table of two lines. The flow makes a CSV file, with a comma between values and these columns:
+
+| Column name | Source |
+|---|---|
+| Invoice | Field: the invoice number |
+| Date | Field: the invoice date |
+| Company | Fixed value: `HQ` |
+| Item | Table column: the item code, swapped through the lookup “Supplier item codes” (see the example in [Lookups](/help/lookups)) |
+| Qty | Table column: the quantity |
+| Amount | Table column: the line amount |
+
+The file has one row for each line of the table, and the invoice's own values repeat on every row:
+
+```
+Invoice,Date,Company,Item,Qty,Amount
+INV-2041,2026-12-03,HQ,7731-0042,10,1250.00
+INV-2041,2026-12-03,HQ,7731-0050,2,48.75
+```
+
+In this file, a date or amount we are sure of is written plainly: the date as year, month, day, and `1,250.00` as `1250.00`. A value that could be read two ways, such as the date 03/04/2026, goes out as it was printed.
+
 ## Send only some documents
 
 A file can be set to **Always** send, or **Only when** a field matches a condition. Use this to send one file per recipient. If a document matches no file, nothing is sent and the document waits for you.
