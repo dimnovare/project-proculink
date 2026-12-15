@@ -27,6 +27,25 @@ export const metadata = pageMetadata({
 // one is formatting, not a rewrite: the words stay as they were.
 const ENTRIES = [
   {
+    version: "v2.22",
+    date: "15 December 2026",
+    items: [
+      "A free trial is now given once per person. A new workspace made with an email address that already had a trial starts with the trial ended, and the same address with a + tag added counts as the same address. During a trial, documents count toward the 20 as soon as they arrive, so files sent together can no longer go past 20 before they are read.",
+      "In **Settings › Plan & billing**, **Manage in Stripe** shows only to a workspace with a subscription. Choosing a plan when the workspace already has a subscription says **You already have a subscription. Change your plan in Stripe.**, with a button to Stripe, instead of starting a second one. On yearly plans, documents over your allowance are invoiced when the subscription renews or ends, and the Terms now say so.",
+      "The test of an email destination now goes only to the person who pressed it, never to the saved recipients. The result reads **Test sent to you at** your address, and the form says **A test goes to your own address, not to the recipients.** After several tests in a short time, the screen asks you to wait a few minutes, and no test is sent while processing is paused.",
+      "Changing a destination's web address or server now asks for its login again, so a saved password never goes to a new address. Email from an email destination always comes from ProcuLink's own sending address, and an email destination takes up to 10 recipients.",
+      "When an email to a destination bounces or is marked as spam, the document now says so, for example **The recipient's email server refused this email. Check the address on this destination.**, instead of staying shown as sent.",
+      "A pickup from a folder, bucket or mailbox stops after 4 minutes and says so, then takes the rest 5 minutes later, so one slow pickup no longer holds up reading and sending. A file a pickup refuses, such as a broken or password-protected PDF or a file that is too large, is now named in the pickup's status and in **History** instead of disappearing. Long file names are shortened instead of refused, and a workspace can have up to 10 pickups.",
+      "On a flow that sends by itself, two copies of the same document number arriving at the same moment can no longer both be sent: the second waits for you. Once you send a document from a new sender, the other documents waiting from that address stop asking you to **Check the sender**. A Google Sheets send whose result is unknown is not tried again, so rows are not added twice, and the document says **This may already have been sent. Check with the recipient before sending again.**",
+      "A document's **History** now uses the same words as the workspace **History** and says who did it, for example **File made**, the person's name and the time. Adding, changing or removing a lookup now shows in **History** too.",
+      "The website, the cookie notice, the sign-in and sign-up pages and the app's menus are now in German, French, Polish and Estonian as well as English. Choose the language from the language menu at the top or foot of any page.",
+      "With a language other than English chosen, help pages say **Help articles are in English for now.**, and **Language** in your account menu says **Menus are translated. Screens are in English for now.** The **Trial** heading on **Pricing** is now translated.",
+      "A flow's **Documents** tab now shows when your trial is used up and turns off **Choose a file**, instead of the button seeming to do nothing. A made document whose standard file needs a missing country now offers **Add it as a field**, as a held one already did. On a laptop-width screen the document header no longer cuts off the file name.",
+      "On **Documents**, **That is everything that needs you.** no longer shows while the **Problems** count is still loading or couldn't load. A spreadsheet that unpacks to a very large size now shows that it can't be previewed instead of freezing the browser tab, and very deeply nested XML files end as unreadable instead of being tried again and again.",
+      "Phone alerts that the alert service doesn't accept at once are tried again for up to an hour instead of being lost, and no alert arrives twice. Someone removed from the workspace stops getting alerts within an hour.",
+    ],
+  },
+  {
     version: "v2.21",
     date: "28 November 2026",
     items: [
